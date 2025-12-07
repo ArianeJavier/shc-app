@@ -1,0 +1,302 @@
+{
+  "municipalities": [
+    {
+      "name": "SAN PABLO CITY",
+      "zip": "4000",
+      "province": "LAGUNA",
+      "barangays": [
+        "SANTA CATALINA", "SAN BUENAVENTURA", "SAN LORENZO", "SANTO ANGEL", "SAN MATEO",
+        "DOLORES", "SAN MARCOS", "SANTA MARIA MAGDALENA", "SAN PEDRO", "SAN JUAN",
+        "SAN DIEGO", "SANTA ISABEL", "SANTA FILOMINA", "DEL REMEDIO", "SAN LUCAS 1",
+        "SAN LUCAS 2", "CONCEPCION", "BARANGAY V-A (POB.)", "BARANGAY V-B (POB.)", 
+        "BARANGAY V-C (POB.)", "BARANGAY V-D (POB.)", "SAN CRISPIN",
+        "BARANGAY VI-A (POB.)", "BARANGAY VI-B (POB.)", "BAGONG POOK VI-C (POB.)", "BARANGAY VI-D (POB.)", 
+        "BARANGAY VI-E (POB.)", "BARANGAY IV-A (POB.)", "BARANGAY IV-B (POB.)", "BARANGAY IV-C (POB.)",
+        "BARANGAY I-A (POB.)", "BARANGAY I-B (POB.)", "SAN ROQUE", "BARANGAY II-A (POB.)", "BARANGAY II-B (POB.)", 
+        "BARANGAY II-C (POB.)", "BARANGAY II-D (POB.)", "BARANGAY II-E (POB.)", " BARANGAY II-F (POB.)",
+        "SAN RAFAEL", "BARANGAY VII-A (POB.)", "BARANGAY VII-B (POB.)", "BARANGAY VII-C (POB.)", 
+        "BARANGAY VII-D (POB.)", "BARANGAY VII-E (POB.)", "BARANGAY III-A (POB.)", "BARANGAY III-B (POB.)",
+        "BARANGAY III-C (POB.)", "BARANGAY III-D (POB.)", "BARANGAY III-E (POB.)", "BARANGAY III-F (POB.)", 
+        "ATISAN", "BAGONG BAYAN II-A (POB.)", "BAUTISTA",
+        "SAN ANTONIO I", "SAN ANTONIO II", "SAN BARTOLOME", "SAN CRISTOBAL",
+        "SAN FRANCISCO", "SAN GABRIEL", "SAN GREGORIO", "SAN IGNACIO", "SAN ISIDRO",
+        "SAN JOAQUIN", "SAN JOSE", "SAN MIGUEL", "SAN NICOLAS", "SAN VICENTE",
+        "SANTA ANA", "SANTA CRUZ", "SANTA ELENA", "SANTA MARIA", "SANTA MONICA",
+        "SANTA VERONICA", "SANTIAGO I", "SANTIAGO II", "SANTISIMO ROSARIO",
+        "SANTO CRISTO", "SANTO NINO", "SOLEDAD"
+      ]
+    },
+    {
+      "name": "ALAMINOS",
+      "zip": "4001",
+      "province": "LAGUNA",
+      "barangays": [
+        "BARANGAY I", "BARANGAY II", "BARANGAY III", "BARANGAY IV",
+        "DEL CARMEN", "PALMA", "SAN AGUSTIN", "SAN ANDRES", "SAN BENITO",
+        "SAN GREGORIO", "SAN ILDEFONSO", "SAN JUAN", "SAN MIGUEL", "SAN ROQUE", "SANTA ROSA"
+      ]
+    },
+    {
+      "name": "BAY",
+      "zip": "4033",
+      "province": "LAGUNA",
+      "barangays": [
+        "BITIN", "CALO", "DILA", "MASAYA", "PACIANO RIZAL", "PUYPUY",
+        "SAN AGUSTIN", "SAN ANTONIO", "SAN ISIDRO", "SANTA CRUZ",
+        "SANTO DOMINGO", "TAGUMPAY", "TRANCA", "POBLACION"
+      ]
+    },
+    {
+      "name": "LOS BAÑOS",
+      "zip": "4030",
+      "province": "LAGUNA",
+      "barangays": [
+        "AÑOS", "BAGONG SILANG", "BAMBANG", "BATONG MALAKE", "BAYBAYIN",
+        "BAYOG", "LALAKAY", "MAAHAS", "MALINTA", "MAYONDON",
+        "PUTHO-TUNTUNGIN", "SAN ANTONIO", "TADLAC", "TIMUGAN", "POBLACION"
+      ]
+    },
+    {
+      "name": "RIZAL",
+      "zip": "4003",
+      "province": "LAGUNA",
+      "barangays": [
+        "ANTIPOLO", "EAST POBLACION", "WEST POBLACION", "ENTABLADO",
+        "LAGUAN", "PAULE 1", "PAULE 2", "POOK", "TALA", "TALAGA", "TUY"
+      ]
+    },
+    {
+      "name": "NAGCARLAN",
+      "zip": "4002",
+      "province": "LAGUNA",
+      "barangays": [
+        "ABO", "ALIBUNGBUNGAN", "ALUMBRADO", "BALAYONG", "BALIMBING", "BALINACON",
+        "BAMBANG", "BANAGO", "BANCA-BANCA", "BANGCURO", "BANILAD", "BAYAQUITOS",
+        "BUBOY", "BUENAVISTA", "BUHANGINAN", "BUKAL", "BUNGA", "CABUYEW", "CALUMPANG",
+        "KANLURAN KABUBUHAYAN", "SILANGAN KABUBUHAYAN", "LABANGAN", "LAWAGUIN",
+        "KANLURAN LAZAAN", "SILANGAN LAZAAN", "LAGULO", "MAIIT", "MALAYA", "MALINAO",
+        "MANAOL", "MARAVILLA", "NAGCALBANG", "OPLES", "PALAYAN", "PALINA",
+        "POBLACION I", "POBLACION II", "POBLACION III", "SABANG", "SAN FRANCISCO",
+        "SANTA LUCIA", "SIBULAN", "SILANGAN NAPAPATID", "SILANGAN ILAYA", "SINIPIAN",
+        "SULSUGUIN", "TALAHIB", "TALANGAN", "TAYTAY", "TIPACAN", "WAKAT", "YUKOS"
+      ]
+    },
+    {
+      "name": "LILIW",
+      "zip": "4004",
+      "province": "LAGUNA",
+      "barangays": [
+        "BAGONG ANYO", "BAYATE", "BONGKOL", "BUBUKAL", "CABUYAO", "CALUMPANG",
+        "CULOY", "DAGATAN", "DANIW", "DITA", "IBABANG PALINA", "IBABANG SAN ROQUE",
+        "IBABANG SUNGI", "IBABANG TAYKIN", "ILAYANG PALINA", "ILAYANG SAN ROQUE",
+        "ILAYANG SUNGI", "ILAYANG TAYKIN", "KANLURANG BUKAL", "LAGUAN", "LUQUIN",
+        "MALABO‑KALANTUKAN", "MASIKAP", "MASLUN", "MOJON", "NOVALICHES", "OPLES",
+        "PAG‑ASA", "PALAYAN", "RIZAL", "SAN ISIDRO", "SILANGANG BUKAL", "TUY‑BAANAN"
+      ]
+    },
+    {
+      "name": "MAJAYJAY",
+      "zip": "4005",
+      "province": "LAGUNA",
+      "barangays": [
+        "AMONOY", "BAKIA", "BALANAC", "BALAYONG", "BANILAD", "BANTI", "BITAOY",
+        "BOTOCAN", "BUKAL", "BURGOS", "BUROL", "CORALAO", "GAGALOT",
+        "IBABANG BANGA", "IBABANG BAYUCAIN", "ILAYANG BANGA", "ILAYANG BAYUCAIN",
+        "ISABANG", "MALINAO", "MAY‑IT", "MUNTING KAWAYAN", "OOBI", "OLLA",
+        "ORIGUEL (POBLACION)", "PANALABAN", "PANGIL", "PANGLAN", "PIIT",
+        "POOK", "RIZAL", "SAN FRANCISCO (POBLACION)", "SAN ISIDRO",
+        "SAN MIGUEL (POBLACION)", "SAN ROQUE", "SANTA CATALINA (POBLACION)",
+        "SUBA", "TALORTOR", "TANAWAN", "TAYTAY", "VILLA NOGALES"
+      ]
+    },
+    {
+      "name": "MAGDALENA",
+      "zip": "4007",
+      "province": "LAGUNA",
+      "barangays": [
+        "ALIPIT", "BAANAN", "BALANAC", "BALARING", "BAMBANG", "BUCAL",
+        "BUENAVISTA", "BUNGKOL", "BUO", "BURLUNGAN", "CIGARAS", "HALAYHAYIN",
+        "IBABANG ATINGAY", "IBABANG BUTNONG", "ILAYANG ATINGAY", "ILAYANG BUTNONG",
+        "ILOG", "MALAKING AMBLING", "MALINAO", "MARAVILLA", "MUNTING AMBLING",
+        "POBLACION", "SABANG", "SALASAD", "TANAWAN", "TIPUNAN"
+      ]
+    },
+    {
+      "name": "PAGSANJAN",
+      "zip": "4008",
+      "province": "LAGUNA",
+      "barangays": [
+        "ANIBONG", "BARANGAY I (POB.)", "BARANGAY II (POB.)", "BIÑAN",
+        "BUBOY", "CABANBANAN", "CALUSICHE", "DINGIN", "LAMBAC", "LAYUGAN",
+        "MAGDAPIO", "MAULAWIN", "PINAGSANJAN", "SABANG", "SAMPALOC", "SAN ISIDRO"
+      ]
+    },
+    {
+      "name": "CAVINTI",
+      "zip": "4013",
+      "province": "LAGUNA",
+      "barangays": [
+        "ANGLAS", "BANGCO", "BUKAL", "BULAJO", "CANSUSO", "DUHAT",
+        "INAO-AWAN", "KANLURAN TALAONGAN", "LABAYO", "LAYASIN", "LAYUG",
+        "MAHIPON", "PAOWIN", "POBLACION", "SISILMIN", "SILANGAN TALAONGAN",
+        "SUMUCAB", "TIBATIB", "UDIA"
+      ]
+    },
+    {
+      "name": "LUMBAN",
+      "zip": "4014",
+      "province": "LAGUNA",
+      "barangays": [
+        "BAGONG SILANG", "BALIMBINGAN", "BALUBAD", "CALIRAYA", "CONCEPCION",
+        "LEWIN", "MARACTA", "MAYTALANG I", "MAYTALANG II", "PRIMERA PARANG",
+        "PRIMERA PULO", "SALAC", "SANTO NIÑO", "SEGUNDA PARANG", "SEGUNDA PULO",
+        "WAWA"
+      ]
+    },
+    {
+      "name": "KALAYAAN",
+      "zip": "4015",
+      "province": "LAGUNA",
+      "barangays": [
+        "LONGOS", "SAN ANTONIO", "SAN JUAN (POBLACION)"
+      ]
+    },
+    {
+      "name": "CALAUAN",
+      "zip": "4012",
+      "province": "LAGUNA",
+      "barangays": [
+        "BALAYHANGIN", "BANGYAS", "DAYAP", "HANGGAN", "IMOK", "KANLURAN", "LAMOT 1",
+        "LAMOT 2", "LIMAO", "MABACAN", "MASIIT", "PALIPARAN", "PÉREZ", "PRINZA",
+        "SAN ISIDRO", "SANTO TOMAS", "SILANGAN"
+      ]
+    },
+    {
+      "name": "VICTORIA",
+      "zip": "4011",
+      "province": "LAGUNA",
+      "barangays": [
+        "BANCA-BANCA", "DANIW", "MASAPANG", "NANHAYA", "PAGALANGAN",
+        "SAN BENITO", "SAN FELIX", "SAN FRANCISCO", "SAN ROQUE"
+      ]
+    },
+    {
+      "name": "PILA",
+      "zip": "4010",
+      "province": "LAGUNA",
+      "barangays": [
+        "APLAYA", "BAGONG POOK", "BULILAN NORTE", "BULILAN SUR", "CONCEPCION",
+        "LABUIN", "LINGA", "MASICO", "MOJON", "PANSOL", "PINAGBAYANAN",
+        "POBLACION", "SAN ANTONIO", "SAN MIGUEL", "SANTA CLARA NORTE",
+        "SANTA CLARA SUR", "TUBUAN"
+      ]
+    },
+    {
+      "name": "SANTA CRUZ",
+      "zip": "4009",
+      "province": "LAGUNA",
+      "barangays": [
+        "ALIPIT", "BAGUMBAYAN", "BUBUKAL", "CALIOS", "DUHAT", "GATID",
+        "JASAAN", "LABUIN", "MALINAO", "OOGONG", "PALASAN", "PAGSAWITAN",
+        "PALINA", "POBLACION I", "POBLACION II", "POBLACION III", "POBLACION IV",
+        "POBLACION V", "SAN JOSE", "SAN JUAN", "SAN PABLO NORTE", "SAN PABLO SUR",
+        "SANTISIMA CRUZ", "SANTO ANGEL CENTRAL", "SANTO ANGEL NORTE", "SANTO ANGEL SUR"
+      ]
+    },
+    {
+      "name": "TIAONG",
+      "zip": "4325",
+      "province": "QUEZON",
+      "barangays": [
+        "ANASTACIA", "AQUINO", "AYUSAN I", "AYUSAN II",
+        "BARANGAY I", "BARANGAY II", "BARANGAY III", "BARANGAY IV",
+        "BEHIA", "BUKAL", "BULA", "BULAKIN", "CABATANG", "CABAY",
+        "DEL ROSARIO", "LAGALAG", "LALIG", "LUMINGON", "LUSACAN",
+        "PAIISA", "PALAGARAN", "QUIPOT", "SAN AGUSTIN", "SAN FRANCISCO",
+        "SAN ISIDRO", "SAN JOSE", "SAN JUAN", "SAN PEDRO",
+        "TAGBAKIN", "TALISAY", "TAMISIAN"
+      ]
+    },
+    {
+      "name": "DOLORES",
+      "zip": "4326",
+      "province": "QUEZON",
+      "barangays": [
+        "ANTONINO", "BAGONG ANYO", "BAYANIHAN", "BULAKIN I", "BULAKIN II", "BUNGOY",
+        "CABATANG", "DAGATAN", "KINABUHAYAN", "MALIGAYA", "MANGGAHAN", "PINAGDANLAYAN",
+        "PUTOL", "SAN MATEO", "SANTA LUCIA", "SILANGANAN"
+      ]
+    },
+    {
+      "name": "CANDELARIA",
+      "zip": "4323",
+      "province": "QUEZON",
+      "barangays": [
+        "BUENAVISTA EAST", "BUENAVISTA WEST", "BUKAL NORTE", "BUKAL SUR", "KINATIHAN I",
+        "KINATIHAN II", "MALABANBAN NORTE", "MALABANBAN SUR", "MANGILAG NORTE",
+        "MANGILAG SUR", "MASALUKOT I", "MASALUKOT II", "MASALUKOT III", "MASALUKOT IV",
+        "MASALUKOT V", "MASIN NORTE", "MASIN SUR", "MAYABOBO", "PAHINGA NORTE",
+        "PAHINGA SUR", "POBLACION", "SAN ANDRES", "SAN ISIDRO", "SANTA CATALINA NORTE",
+        "SANTA CATALINA SUR"
+      ]
+    },
+    {
+      "name": "SARIAYA",
+      "zip": "4322",
+      "province": "QUEZON",
+      "barangays": [
+        "ANTIPOLO", "BARANGAY 1 POBLACION", "BARANGAY 2 POBLACION", "BARANGAY 3 POBLACION",
+        "BARANGAY 4 POBLACION", "BARANGAY 5 POBLACION", "BARANGAY 6 POBLACION",
+        "BARANGAY 7 POBLACION", "BARANGAY 8 POBLACION", "BARANGAY 9 POBLACION",
+        "BIGNAY 1", "BIGNAY 2", "BUCAL", "CANDA", "CASTAÑAS", "CONCEPCION BANAHAW",
+        "CONCEPCION PALASAN", "GIBANGA", "GUISGUIS-SAN ROQUE", "GUISGUIS-TALON",
+        "JANAGDONG 1", "JANAGDONG 2", "LIMBON", "LUTUCAN BATA", "LUTUCAN MALABAG",
+        "LUTUCAN 1", "MANGGALANG BANTILAN", "MANGGALANG KILING", "MONTECILLO",
+        "PILI", "POBLACION", "SAMPALOC 1", "SAMPALOC 2", "SAN BENITO",
+        "SAN FRANCISCO", "SAN ISIDRO", "SAN JOSE", "TALAAN APLAYA", "TALAAN IBABA"
+      ]
+    },
+    {
+      "name": "TAYABAS",
+      "zip": "4327",
+      "province": "QUEZON",
+      "barangays": [
+        "ALITAO", "ALSAM IBABA", "ALSAM ILAYA", "ANGUSTIAS", "ANOS",
+        "AYAAS", "BAGUIO", "BANILAD", "BUKAL IBABA", "BUKAL ILAYA",
+        "CALANTAS", "CALUMPANG", "CAMAYSA", "DAPDAP", "DOMOIT KANLURAN",
+        "DOMOIT SILANGAN", "GIBANGA", "IBAS", "ILASAN IBABA", "ILASAN ILAYA",
+        "IPILAN", "ISABANG", "KATIGAN KANLURAN", "KATIGAN SILANGAN", "LAKAWAN",
+        "LITA", "MALAOA", "MASIN", "MATE", "MATEUNA", "MAYOWE",
+        "NANGKA IBABA", "NANGKA ILAYA", "OPIAS", "PALALE IBABA", "PALALE ILAYA",
+        "PALALE KANLURAN", "PALALE SILANGAN", "PANDAKAKI", "POOK", "POTOL",
+        "RIZAL IBABA", "RIZAL ILAYA", "SAN DIEGO", "SAN ISIDRO", "SAN ROQUE",
+        "TALOLONG", "TAMLONG", "TONGKO", "VALENCIA", "WAKAS"
+      ]
+    },
+    {
+      "name": "LUCBAN",
+      "zip": "4328",
+      "province": "QUEZON",
+      "barangays": [
+        "ABANG", "ALILIW", "AYUTI", "BARANGAY 1 POBLACION", "BARANGAY 2 POBLACION",
+        "BARANGAY 3 POBLACION", "BARANGAY 4 POBLACION", "BARANGAY 5 POBLACION",
+        "BARANGAY 6 POBLACION", "BARANGAY 7 POBLACION", "BARANGAY 8 POBLACION",
+        "BARANGAY 9 POBLACION", "BARANGAY 10 POBLACION", "IGANG", "KALYAAT",
+        "KILIB", "KULAPI", "MAHABANG PARANG", "MALUPAK", "MANASA",
+        "MAY-IT", "NALUNAO", "OPIAS", "PALOLA", "PIIS", "SAMIL",
+        "SAN LUIS", "TIAWE", "TINAMNAN"
+      ]
+    },
+    {
+      "name": "SAMPALOC",
+      "zip": "4316",
+      "province": "QUEZON",
+      "barangays": [
+        "ALUPAY", "APITONG", "BANOT", "BILUCAO", "CALDONG", "CAMAGONG",
+        "DAGATAN", "IBABANG LIWAYWAY", "ILAYANG LIWAYWAY", "LAUREL",
+        "MAMALA I", "MAMALA II", "MARANGAY", "POBLACION", "SABANG",
+        "SAN BUENO", "SAN ROQUE", "SAWAY"
+      ]
+    }
+  ]
+}

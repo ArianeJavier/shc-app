@@ -1,0 +1,232 @@
+{
+  "city_normalization": {
+    "san pablo": "San Pablo",
+    "san pablo city": "San Pablo",
+    "sanpablo": "San Pablo",
+    "SAN PABLO": "San Pablo",
+    "San Pablo City": "San Pablo",
+    "alaminos": "Alaminos",
+    "ALAMINOS": "Alaminos",
+    "Alaminos City": "Alaminos",
+    "nagcarlan": "Nagcarlan",
+    "NAGCARLAN": "Nagcarlan",
+    "rizal": "Rizal",
+    "RIZAL": "Rizal",
+    "liliw": "Liliw",
+    "LILIW": "Liliw",
+    "majayjay": "Majayjay",
+    "MAJAYJAY": "Majayjay",
+    "calauan": "Calauan",
+    "CALAUAN": "Calauan",
+    "victoria": "Victoria",
+    "VICTORIA": "Victoria",
+    "tiaong": "Tiaong",
+    "TIAONG": "Tiaong",
+    "dolores": "Dolores",
+    "DOLORES": "Dolores",
+    "candelaria": "Candelaria",
+    "CANDELARIA": "Candelaria"
+  },
+
+  "barangay_normalization": {
+    "santa catalina": "Santa Catalina",
+    "san buenaventura": "San Buenaventura",
+    "san lorenzo": "San Lorenzo",
+    "santo angel": "Santo Angel",
+    "san mateo": "San Mateo",
+    "dolores": "Dolores",
+    "san marcos": "San Marcos",
+    "santa maria magdalena": "Santa Maria Magdalena",
+    "san pedro": "San Pedro",
+    "san juan": "San Juan",
+    "san diego": "San Diego",
+    "santa isabel": "Santa Isabel",
+    "santa filomina": "Santa Filomina",
+    "del remedio": "Del Remedio",
+    "san lucas 1": "San Lucas 1",
+    "san lucas i": "San Lucas 1",
+    "san lucas 2": "San Lucas 2",
+    "san lucas ii": "San Lucas 2",
+    "concepcion": "Concepcion",
+
+    "barangay v-a": "Barangay V-A (Pob.)",
+    "barangay va": "Barangay V-A (Pob.)",
+    "barangay v-a (pob.)": "Barangay V-A (Pob.)",
+
+    "barangay v-b": "Barangay V-B (Pob.)",
+    "barangay vb": "Barangay V-B (Pob.)",
+    "barangay v-b (pob.)": "Barangay V-B (Pob.)",
+
+    "barangay v-c": "Barangay V-C (Pob.)",
+    "barangay vc": "Barangay V-C (Pob.)",
+    "barangay v-c (pob.)": "Barangay V-C (Pob.)",
+
+    "barangay v-d": "Barangay V-D (Pob.)",
+    "barangay vd": "Barangay V-D (Pob.)",
+    "barangay v-d (pob.)": "Barangay V-D (Pob.)",
+
+    "san crispin": "San Crispin",
+
+    "barangay vi-a": "Barangay VI-A (Pob.)",
+    "barangay via": "Barangay VI-A (Pob.)",
+    "barangay vi-a (pob.)": "Barangay VI-A (Pob.)",
+
+    "barangay vi-b": "Barangay VI-B (Pob.)",
+    "barangay vib": "Barangay VI-B (Pob.)",
+    "barangay vi-b (pob.)": "Barangay VI-B (Pob.)",
+
+    "bagong pook vi-c": "Bagong Pook VI-C (Pob.)",
+    "bagong pook vic": "Bagong Pook VI-C (Pob.)",
+    "bagong pook vi-c (pob.)": "Bagong Pook VI-C (Pob.)",
+
+    "barangay vi-d": "Barangay VI-D (Pob.)",
+    "barangay vid": "Barangay VI-D (Pob.)",
+    "barangay vi-d (pob.)": "Barangay VI-D (Pob.)",
+
+    "barangay vi-e": "Barangay VI-E (Pob.)",
+    "barangay vie": "Barangay VI-E (Pob.)",
+    "barangay vi-e (pob.)": "Barangay VI-E (Pob.)",
+
+    "barangay iv-a": "Barangay IV-A (Pob.)",
+    "barangay iva": "Barangay IV-A (Pob.)",
+    "barangay iv-a (pob.)": "Barangay IV-A (Pob.)",
+
+    "barangay iv-b": "Barangay IV-B (Pob.)",
+    "barangay ivb": "Barangay IV-B (Pob.)",
+    "barangay iv-b (pob.)": "Barangay IV-B (Pob.)",
+
+    "barangay iv-c": "Barangay IV-C (Pob.)",
+    "barangay ivc": "Barangay IV-C (Pob.)",
+    "barangay iv-c (pob.)": "Barangay IV-C (Pob.)",
+
+    "barangay i-a": "Barangay I-A (Pob.)",
+    "barangay ia": "Barangay I-A (Pob.)",
+    "barangay i-a (pob.)": "Barangay I-A (Pob.)",
+
+    "barangay i-b": "Barangay I-B (Pob.)",
+    "barangay ib": "Barangay I-B (Pob.)",
+    "barangay i-b (pob.)": "Barangay I-B (Pob.)",
+
+    "san roque": "San Roque",
+
+    "barangay ii-a": "Barangay II-A (Pob.)",
+    "barangay iia": "Barangay II-A (Pob.)",
+    "barangay ii-a (pob.)": "Barangay II-A (Pob.)",
+
+    "barangay ii-b": "Barangay II-B (Pob.)",
+    "barangay iib": "Barangay II-B (Pob.)",
+    "barangay ii-b (pob.)": "Barangay II-B (Pob.)",
+
+    "barangay ii-c": "Barangay II-C (Pob.)",
+    "barangay iic": "Barangay II-C (Pob.)",
+    "barangay ii-c (pob.)": "Barangay II-C (Pob.)",
+
+    "barangay ii-d": "Barangay II-D (Pob.)",
+    "barangay iid": "Barangay II-D (Pob.)",
+    "barangay ii-d (pob.)": "Barangay II-D (Pob.)",
+
+    "barangay ii-e": "Barangay II-E (Pob.)",
+    "barangay iie": "Barangay II-E (Pob.)",
+    "barangay ii-e (pob.)": "Barangay II-E (Pob.)",
+
+    "barangay ii-f": "Barangay II-F (Pob.)",
+    "barangay iif": "Barangay II-F (Pob.)",
+    "barangay ii-f (pob.)": "Barangay II-F (Pob.)",
+
+    "san rafael": "San Rafael",
+
+    "barangay vii-a": "Barangay VII-A (Pob.)",
+    "barangay viia": "Barangay VII-A (Pob.)",
+    "barangay vii-a (pob.)": "Barangay VII-A (Pob.)",
+
+    "barangay vii-b": "Barangay VII-B (Pob.)",
+    "barangay viib": "Barangay VII-B (Pob.)",
+    "barangay vii-b (pob.)": "Barangay VII-B (Pob.)",
+
+    "barangay vii-c": "Barangay VII-C (Pob.)",
+    "barangay viic": "Barangay VII-C (Pob.)",
+    "barangay vii-c (pob.)": "Barangay VII-C (Pob.)",
+
+    "barangay vii-d": "Barangay VII-D (Pob.)",
+    "barangay viid": "Barangay VII-D (Pob.)",
+    "barangay vii-d (pob.)": "Barangay VII-D (Pob.)",
+
+    "barangay vii-e": "Barangay VII-E (Pob.)",
+    "barangay viie": "Barangay VII-E (Pob.)",
+    "barangay vii-e (pob.)": "Barangay VII-E (Pob.)",
+
+    "barangay iii-a": "Barangay III-A (Pob.)",
+    "barangay iiia": "Barangay III-A (Pob.)",
+    "barangay iii-a (pob.)": "Barangay III-A (Pob.)",
+
+    "barangay iii-b": "Barangay III-B (Pob.)",
+    "barangay iiib": "Barangay III-B (Pob.)",
+    "barangay iii-b (pob.)": "Barangay III-B (Pob.)",
+
+    "barangay iii-c": "Barangay III-C (Pob.)",
+    "barangay iiic": "Barangay III-C (Pob.)",
+    "barangay iii-c (pob.)": "Barangay III-C (Pob.)",
+
+    "barangay iii-d": "Barangay III-D (Pob.)",
+    "barangay iiid": "Barangay III-D (Pob.)",
+    "barangay iii-d (pob.)": "Barangay III-D (Pob.)",
+
+    "barangay iii-e": "Barangay III-E (Pob.)",
+    "barangay iiie": "Barangay III-E (Pob.)",
+    "barangay iii-e (pob.)": "Barangay III-E (Pob.)",
+
+    "barangay iii-f": "Barangay III-F (Pob.)",
+    "barangay iiif": "Barangay III-F (Pob.)",
+    "barangay iii-f (pob.)": "Barangay III-F (Pob.)",
+
+    "atisan": "Atisan",
+
+    "bagong bayan ii-a": "Bagong Bayan II-A (Pob.)",
+    "bagong bayan iia": "Bagong Bayan II-A (Pob.)",
+    "bagong bayan ii-a (pob.)": "Bagong Bayan II-A (Pob.)",
+
+    "bautista": "Bautista",
+
+    "san antonio i": "San Antonio I",
+    "san antonio 1": "San Antonio I",
+
+    "san antonio ii": "San Antonio II",
+    "san antonio 2": "San Antonio II",
+
+    "san bartolome": "San Bartolome",
+    "san cristobal": "San Cristobal",
+    "san francisco": "San Francisco",
+    "san gabriel": "San Gabriel",
+    "san gregorio": "San Gregorio",
+    "san ignacio": "San Ignacio",
+    "san isidro": "San Isidro",
+    "san joaquin": "San Joaquin",
+    "san jose": "San Jose",
+    "san miguel": "San Miguel",
+    "san nicolas": "San Nicolas",
+    "san vicente": "San Vicente",
+
+    "santa ana": "Santa Ana",
+    "santa cruz": "Santa Cruz",
+    "santa elena": "Santa Elena",
+    "santa maria": "Santa Maria",
+    "santa monica": "Santa Monica",
+    "santa veronica": "Santa Veronica",
+
+    "santiago i": "Santiago I",
+    "santiago 1": "Santiago I",
+
+    "santiago ii": "Santiago II",
+    "santiago 2": "Santiago II",
+
+    "santisimo rosario": "Santisimo Rosario",
+
+    "santo cristo": "Santo Cristo",
+    "sto cristo": "Santo Cristo",
+
+    "santo nino": "Santo Nino",
+    "sto nino": "Santo Nino",
+
+    "soledad": "Soledad"
+  }
+}
