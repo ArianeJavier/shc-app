@@ -5,6 +5,7 @@ import 'package:shc/patient_page/medical_record.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 import 'package:intl/intl.dart';
 import 'rsw_manager.dart'; // 🟢 NEW IMPORT
+import 'package:lottie/lottie.dart';
 
 class MedicalHistoryPage extends StatefulWidget {
   final String patientId;
@@ -707,7 +708,7 @@ class _MedicalHistoryPageState extends State<MedicalHistoryPage> {
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
                           const Text(
-                            'MEDICAL HISTORY',
+                            'MEDICAL RECORDS',
                             style: TextStyle(
                               fontSize: 16,
                               fontFamily: 'OpenSansEB',
@@ -787,44 +788,45 @@ class _MedicalHistoryPageState extends State<MedicalHistoryPage> {
                       ),
                       const SizedBox(height: 20),
                       if (histories.isEmpty)
-                        Container(
-                          height: 200,
-                          decoration: BoxDecoration(
-                            color: const Color(0xFFF8F9FA),
-                            borderRadius: BorderRadius.circular(16),
-                            border: Border.all(color: Colors.grey.shade200),
-                          ),
-                          child: const Center(
-                            child: Column(
-                              mainAxisAlignment: MainAxisAlignment.center,
-                              children: [
-                                Icon(
-                                  Icons.medical_information_outlined,
-                                  size: 48,
-                                  color: Colors.grey,
-                                ),
-                                SizedBox(height: 16),
-                                Text(
-                                  'No medical history found',
-                                  style: TextStyle(
-                                    fontSize: 16,
-                                    color: Colors.grey,
-                                    fontFamily: 'OpenSansSB',
-                                  ),
-                                ),
-                                SizedBox(height: 8),
-                                Text(
-                                  'Add a new record to get started',
-                                  style: TextStyle(
-                                    fontSize: 14,
-                                    color: Colors.grey,
-                                    fontFamily: 'OpenSansSB',
-                                  ),
-                                ),
-                              ],
-                            ),
-                          ),
-                        )
+  Container(
+    height: 200,
+    decoration: BoxDecoration(
+      color: const Color(0xFFF8F9FA),
+      borderRadius: BorderRadius.circular(16),
+      border: Border.all(color: Colors.grey.shade200),
+    ),
+    child: Center(
+      child: Column(
+        mainAxisAlignment: MainAxisAlignment.center,
+        children: [
+          Lottie.asset(
+            'assets/lottie/no-result.json',
+            width: 120,
+            height: 120,
+            fit: BoxFit.contain,
+          ),
+          const SizedBox(height: 16),
+          const Text(
+            'No medical history found',
+            style: TextStyle(
+              fontSize: 16,
+              color: Colors.grey,
+              fontFamily: 'OpenSansSB',
+            ),
+          ),
+          const SizedBox(height: 8),
+          const Text(
+            'Add a new record to get started',
+            style: TextStyle(
+              fontSize: 14,
+              color: Colors.grey,
+              fontFamily: 'OpenSansSB',
+            ),
+          ),
+        ],
+      ),
+    ),
+  )
                       else
                         Column(
                           children:

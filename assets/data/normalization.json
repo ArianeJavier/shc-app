@@ -1,31 +1,372 @@
 {
+  "province_normalization": {
+    "laguna": "Laguna",
+    "LAGUNA": "Laguna",
+    "batangas": "Batangas",
+    "BATANGAS": "Batangas",
+    "quezon": "Quezon",
+    "QUEZON": "Quezon"
+  },
+  
   "city_normalization": {
     "san pablo": "San Pablo",
     "san pablo city": "San Pablo",
     "sanpablo": "San Pablo",
     "SAN PABLO": "San Pablo",
     "San Pablo City": "San Pablo",
+    
     "alaminos": "Alaminos",
     "ALAMINOS": "Alaminos",
     "Alaminos City": "Alaminos",
+    
     "nagcarlan": "Nagcarlan",
     "NAGCARLAN": "Nagcarlan",
+    
     "rizal": "Rizal",
     "RIZAL": "Rizal",
+    
     "liliw": "Liliw",
     "LILIW": "Liliw",
+    
     "majayjay": "Majayjay",
     "MAJAYJAY": "Majayjay",
+    
     "calauan": "Calauan",
     "CALAUAN": "Calauan",
+    
     "victoria": "Victoria",
     "VICTORIA": "Victoria",
-    "tiaong": "Tiaong",
-    "TIAONG": "Tiaong",
+    
     "dolores": "Dolores",
     "DOLORES": "Dolores",
+    
     "candelaria": "Candelaria",
-    "CANDELARIA": "Candelaria"
+    "CANDELARIA": "Candelaria",
+
+    "binan": "Biñan",
+    "biñan": "Biñan",
+    "BINAN": "Biñan",
+    "binan city": "Biñan",
+    "Biñan City": "Biñan",
+    
+    "cabuyao": "Cabuyao",
+    "CABUYAO": "Cabuyao",
+    "cabuyao city": "Cabuyao",
+    "Cabuyao City": "Cabuyao",
+    
+    "calamba": "Calamba",
+    "CALAMBA": "Calamba",
+    "calamba city": "Calamba",
+    "Calamba City": "Calamba",
+    
+    "santa rosa": "Santa Rosa",
+    "SANTA ROSA": "Santa Rosa",
+    "santa rosa city": "Santa Rosa",
+    "Santa Rosa City": "Santa Rosa",
+    "santarosa": "Santa Rosa",
+    
+    "bay": "Bay",
+    "BAY": "Bay",
+    
+    "los banos": "Los Baños",
+    "los baños": "Los Baños",
+    "losbanos": "Los Baños",
+    "LOS BANOS": "Los Baños",
+    "Los Banos": "Los Baños",
+    
+    "magdalena": "Magdalena",
+    "MAGDALENA": "Magdalena",
+    
+    "mabitac": "Mabitac",
+    "MABITAC": "Mabitac",
+    
+    "famy": "Famy",
+    "FAMY": "Famy",
+    
+    "siniloan": "Siniloan",
+    "SINILOAN": "Siniloan",
+    
+    "pangil": "Pangil",
+    "PANGIL": "Pangil",
+    
+    "pakil": "Pakil",
+    "PAKIL": "Pakil",
+    
+    "paete": "Paete",
+    "PAETE": "Paete",
+    
+    "kalayaan": "Kalayaan",
+    "KALAYAAN": "Kalayaan",
+    
+    "lumban": "Lumban",
+    "LUMBAN": "Lumban",
+    
+    "cavinti": "Cavinti",
+    "CAVINTI": "Cavinti",
+    
+    "luisiana": "Luisiana",
+    "LUISIANA": "Luisiana",
+    
+    "pila": "Pila",
+    "PILA": "Pila",
+    
+    "santa cruz": "Santa Cruz",
+    "SANTA CRUZ": "Santa Cruz",
+    "santacruz": "Santa Cruz",
+    "Santa Cruz Laguna": "Santa Cruz",
+    
+    "pagsanjan": "Pagsanjan",
+    "PAGSANJAN": "Pagsanjan",
+    
+    "san pedro": "San Pedro",
+    "SAN PEDRO": "San Pedro",
+    "sanpedro": "San Pedro",
+    "san pedro city": "San Pedro",
+    "San Pedro City": "San Pedro",
+
+    "batangas city": "Batangas City",
+    "batangas": "Batangas City",
+    "BATANGAS CITY": "Batangas City",
+    "BATANGAS": "Batangas City",
+    
+    "lipa": "Lipa",
+    "LIPA": "Lipa",
+    "lipa city": "Lipa",
+    "Lipa City": "Lipa",
+    
+    "tanauan": "Tanauan",
+    "TANAUAN": "Tanauan",
+    "tanauan city": "Tanauan",
+    "Tanauan City": "Tanauan",
+    
+    "santo tomas": "Santo Tomas",
+    "SANTO TOMAS": "Santo Tomas",
+    "santotomas": "Santo Tomas",
+    "sto tomas": "Santo Tomas",
+    "Sto. Tomas": "Santo Tomas",
+    
+    "talisay": "Talisay",
+    "TALISAY": "Talisay",
+    
+    "lemery": "Lemery",
+    "LEMERY": "Lemery",
+    
+    "balayan": "Balayan",
+    "BALAYAN": "Balayan",
+    
+    "calaca": "Calaca",
+    "CALACA": "Calaca",
+    
+    "tuy": "Tuy",
+    "TUY": "Tuy",
+    
+    "nasugbu": "Nasugbu",
+    "NASUGBU": "Nasugbu",
+    
+    "lian": "Lian",
+    "LIAN": "Lian",
+    
+    "calatagan": "Calatagan",
+    "CALATAGAN": "Calatagan",
+    
+    "bauan": "Bauan",
+    "BAUAN": "Bauan",
+    
+    "mabini": "Mabini",
+    "MABINI": "Mabini",
+    
+    "tingloy": "Tingloy",
+    "TINGLOY": "Tingloy",
+    
+    "san juan": "San Juan",
+    "SAN JUAN": "San Juan",
+    "sanjuan": "San Juan",
+    "San Juan Batangas": "San Juan",
+    
+    "lobo": "Lobo",
+    "LOBO": "Lobo",
+    
+    "san luis": "San Luis",
+    "SAN LUIS": "San Luis",
+    "sanluis": "San Luis",
+    
+    "taysan": "Taysan",
+    "TAYSAN": "Taysan",
+    
+    "rosario": "Rosario",
+    "ROSARIO": "Rosario",
+    
+    "ibaan": "Ibaan",
+    "IBAAN": "Ibaan",
+    
+    "san pascual": "San Pascual",
+    "SAN PASCUAL": "San Pascual",
+    "sanpascual": "San Pascual",
+    
+    "cuenca": "Cuenca",
+    "CUENCA": "Cuenca",
+    
+    "alitagtag": "Alitagtag",
+    "ALITAGTAG": "Alitagtag",
+    
+    "san jose": "San Jose",
+    "SAN JOSE": "San Jose",
+    "sanjose": "San Jose",
+    "San Jose Batangas": "San Jose",
+    
+    "mataasnakahoy": "Mataas na Kahoy",
+    "mataas na kahoy": "Mataas na Kahoy",
+    "MATAAS NA KAHOY": "Mataas na Kahoy",
+    
+    "padre garcia": "Padre Garcia",
+    "PADRE GARCIA": "Padre Garcia",
+    
+    "san nicolas": "San Nicolas",
+    "SAN NICOLAS": "San Nicolas",
+    "sannicolas": "San Nicolas",
+    "San Nicolas Batangas": "San Nicolas",
+    
+    "santa teresita": "Santa Teresita",
+    "SANTA TERESITA": "Santa Teresita",
+    "santateresita": "Santa Teresita",
+    
+    "taal": "Taal",
+    "TAAL": "Taal",
+    
+    "agoncillo": "Agoncillo",
+    "AGONCILLO": "Agoncillo",
+    
+    "laurel": "Laurel",
+    "LAUREL": "Laurel",
+
+    "lucena": "Lucena",
+    "LUCENA": "Lucena",
+    "lucena city": "Lucena",
+    "Lucena City": "Lucena",
+    
+    "tayabas": "Tayabas",
+    "TAYABAS": "Tayabas",
+    "tayabas city": "Tayabas",
+    "Tayabas City": "Tayabas",
+    
+    "sariaya": "Sariaya",
+    "SARIAYA": "Sariaya",
+    
+    "lucban": "Lucban",
+    "LUCBAN": "Lucban",
+    
+    "pagbilao": "Pagbilao",
+    "PAGBILAO": "Pagbilao",
+    
+    "atimonan": "Atimonan",
+    "ATIMONAN": "Atimonan",
+    
+    "gumaca": "Gumaca",
+    "GUMACA": "Gumaca",
+    
+    "lopez": "Lopez",
+    "LOPEZ": "Lopez",
+    
+    "calauag": "Calauag",
+    "CALAUAG": "Calauag",
+    
+    "guinayangan": "Guinayangan",
+    "GUINAYANGAN": "Guinayangan",
+    
+    "tagkawayan": "Tagkawayan",
+    "TAGKAWAYAN": "Tagkawayan",
+    
+    "pitogo": "Pitogo",
+    "PITOGO": "Pitogo",
+    
+    "macalelon": "Macalelon",
+    "MACALELON": "Macalelon",
+    
+    "general luna": "General Luna",
+    "GENERAL LUNA": "General Luna",
+    "generalluna": "General Luna",
+    
+    "catanauan": "Catanauan",
+    "CATANAUAN": "Catanauan",
+    
+    "mulanay": "Mulanay",
+    "MULANAY": "Mulanay",
+    
+    "san francisco": "San Francisco",
+    "SAN FRANCISCO": "San Francisco",
+    "sanfrancisco": "San Francisco",
+    "San Francisco Quezon": "San Francisco",
+    
+    "san andres": "San Andres",
+    "SAN ANDRES": "San Andres",
+    "sanandres": "San Andres",
+    
+    "san narciso": "San Narciso",
+    "SAN NARCISO": "San Narciso",
+    "sannarciso": "San Narciso",
+    
+    "buenavista": "Buenavista",
+    "BUENAVISTA": "Buenavista",
+    "buena vista": "Buenavista",
+    
+    "mauban": "Mauban",
+    "MAUBAN": "Mauban",
+    
+    "sampaloc": "Sampaloc",
+    "SAMPALOC": "Sampaloc",
+    
+    "infanta": "Infanta",
+    "INFANTA": "Infanta",
+    
+    "real": "Real",
+    "REAL": "Real",
+    
+    "general nakar": "General Nakar",
+    "GENERAL NAKAR": "General Nakar",
+    "generalnakar": "General Nakar",
+    
+    "polillo": "Polillo",
+    "POLILLO": "Polillo",
+    
+    "panukulan": "Panukulan",
+    "PANUKULAN": "Panukulan",
+    
+    "burdeos": "Burdeos",
+    "BURDEOS": "Burdeos",
+    
+    "patnanungan": "Patnanungan",
+    "PATNANUNGAN": "Patnanungan",
+    
+    "jomalig": "Jomalig",
+    "JOMALIG": "Jomalig",
+    
+    "perez": "Perez",
+    "PEREZ": "Perez",
+    
+    "agdangan": "Agdangan",
+    "AGDANGAN": "Agdangan",
+    
+    "unisan": "Unisan",
+    "UNISAN": "Unisan",
+    
+    "plaridel": "Plaridel",
+    "PLARIDEL": "Plaridel",
+    
+    "quezon": "Quezon",
+    "QUEZON": "Quezon",
+    "quezon quezon": "Quezon",
+    
+    "alabat": "Alabat",
+    "ALABAT": "Alabat",
+    
+    "padre burgos": "Padre Burgos",
+    "PADRE BURGOS": "Padre Burgos",
+    "padreburgos": "Padre Burgos",
+    
+    "san antonio": "San Antonio",
+    "SAN ANTONIO": "San Antonio",
+    "sanantonio": "San Antonio",
+    "San Antonio Quezon": "San Antonio"
   },
 
   "barangay_normalization": {

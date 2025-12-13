@@ -1012,12 +1012,13 @@ Widget build(BuildContext context) {
           ),
 
 // Status
+// Status
 Expanded(
   flex: 2,
   child: Align(
     alignment: Alignment.centerLeft,
     child: Container(
-      padding: const EdgeInsets.symmetric(horizontal: 25, vertical: 6),
+      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
       decoration: BoxDecoration(
         color: _getPatientStatus(patient) == 'Active'
             ? const Color(0xFF38A169).withOpacity(0.1) // 🟢 Green
@@ -1025,25 +1026,17 @@ Expanded(
                 ? const Color(0xFF3182CE).withOpacity(0.1) // 🔵 Blue
                 : const Color(0xFF718096).withOpacity(0.1), // ⚪ Grey for No Record
         borderRadius: BorderRadius.circular(20),
-        border: Border.all(
-          color: _getPatientStatus(patient) == 'Active'
-              ? const Color(0xFF38A169)
-              : _getPatientStatus(patient) == 'Cleared'
-                  ? const Color(0xFF3182CE)
-                  : const Color(0xFF718096), // ⚪ Grey border
-          width: 1,
-        ),
       ),
       child: Text(
         _getPatientStatus(patient),
         style: TextStyle(
-          fontSize: 12,
+          fontSize: 13,
           fontWeight: FontWeight.w600,
           color: _getPatientStatus(patient) == 'Active'
               ? const Color(0xFF38A169)
               : _getPatientStatus(patient) == 'Cleared'
                   ? const Color(0xFF3182CE)
-                  : const Color(0xFF718096), // ⚪ Grey text
+                  : const Color(0xFF718096),
         ),
       ),
     ),

@@ -28,6 +28,20 @@ Future<pw.Document> generatePrescriptionPdf(
     return val.toString();
   }
 
+  // PUT THE _formatDate FUNCTION HERE
+  String _formatDate(String? dateStr) {
+    if (dateStr == null || dateStr.trim().isEmpty) return '';
+    
+    try {
+      final date = DateTime.parse(dateStr);
+      const months = ['January', 'February', 'March', 'April', 'May', 'June',
+                      'July', 'August', 'September', 'October', 'November', 'December'];
+      return '${months[date.month - 1]} ${date.day}, ${date.year}';
+    } catch (e) {
+      return dateStr;
+    }
+  }
+
 String _formatFullName(Map<String, dynamic> data) {
   final firstName = data['first_name'];
   final middleName = data['middle_name'];
@@ -160,7 +174,7 @@ String _formatFullName(Map<String, dynamic> data) {
     );
   }
 
-  pw.Widget buildPrescriptionCopy() {
+pw.Widget buildPrescriptionCopy({bool isPatientCopy = false}) {
     return pw.Container(
       decoration: pw.BoxDecoration(
         border: pw.Border.all(width: 1, color: PdfColors.black),
@@ -173,17 +187,16 @@ String _formatFullName(Map<String, dynamic> data) {
           pw.Column(
             crossAxisAlignment: pw.CrossAxisAlignment.start,
             children: [
-              pw.Text('Clinic Name: $clinicName',
-                  style: pw.TextStyle(fontWeight: pw.FontWeight.bold, fontSize: 10)),
-              pw.Text('Attending Physician/Stamp', style: pw.TextStyle(fontSize: 9)),
-              pw.Text('Clinic Address: $clinicAddress', style: pw.TextStyle(fontSize: 9)),
-              pw.Text('Phone: $clinicPhone', style: pw.TextStyle(fontSize: 9)),
-              pw.SizedBox(height: 6),
-              pw.Text('Date:', style: pw.TextStyle(fontWeight: pw.FontWeight.bold, fontSize: 9)),
-              pw.SizedBox(height: 10),
-              pw.Text('License No.:',
-                  style: pw.TextStyle(fontWeight: pw.FontWeight.bold, fontSize: 9)),
-              pw.SizedBox(height: 10),
+pw.Column(
+  crossAxisAlignment: pw.CrossAxisAlignment.start,
+  children: [
+   pw.Text('Clinic Name: $clinicName',
+        style: pw.TextStyle(fontWeight: pw.FontWeight.bold, fontSize: 10)),
+    pw.Text('Clinic Address: $clinicAddress', style: pw.TextStyle(fontSize: 9)),
+    pw.Text('Phone: $clinicPhone', style: pw.TextStyle(fontSize: 9)),
+    pw.SizedBox(height: 6),
+    pw.Text('Date: ${_formatDate(safe(treatment?['date']))}', style: pw.TextStyle(fontWeight: pw.FontWeight.bold, fontSize: 9)),
+    pw.SizedBox(height: 10),
             ],
           ),
           pw.Divider(),
@@ -198,40 +211,55 @@ pw.Text('Treatment/ Prescription:',
 pw.SizedBox(height: 4),
 buildPrescriptionRows(),
 pw.SizedBox(height: 8),
-// Add Doctor's Note section
-pw.Text('Doctor\'s Note:',
-    style: pw.TextStyle(fontWeight: pw.FontWeight.bold, fontSize: 10)),
-pw.SizedBox(height: 4),
-pw.Text(safe(treatment?['doctors_note']), 
-    style: pw.TextStyle(fontSize: 9)),
+// Add Doctor's Note section only if there's content
+if (safe(treatment?['doctors_note']).isNotEmpty) ...[
+  pw.Text('Doctor\'s Note:',
+      style: pw.TextStyle(fontWeight: pw.FontWeight.bold, fontSize: 10)),
+  pw.SizedBox(height: 4),
+  pw.Text(safe(treatment?['doctors_note']), 
+      style: pw.TextStyle(fontSize: 9)),
+],
 pw.Divider(),
-          pw.Row(
-            mainAxisAlignment: pw.MainAxisAlignment.spaceBetween,
-            children: [
-              pw.Column(
-                children: [
-                  pw.Text('Follow Up Date:', style: pw.TextStyle(fontSize: 9)),
-                  pw.SizedBox(height: 12),
-                  pw.Container(width: 140, height: 1, color: PdfColors.black),
-                ],
-              ),
-              pw.Column(
-                children: [
-                  pw.Text('Physician Signature:', style: pw.TextStyle(fontSize: 9)),
-                  pw.SizedBox(height: 12),
-                  pw.Container(width: 140, height: 1, color: PdfColors.black),
-                ],
-              ),
-            ],
-          ),
-          pw.Divider(),
+pw.Row(
+  mainAxisAlignment: pw.MainAxisAlignment.spaceBetween,
+  children: [
+    pw.Container(
+      width: 140,
+      child: pw.Column(
+        crossAxisAlignment: pw.CrossAxisAlignment.center,
+        children: [
+          pw.Text('Follow Up Date:', style: pw.TextStyle(fontSize: 9)),
+          pw.SizedBox(height: 2),
+          pw.Text('${_formatDate(safe(treatment?['follow_up_check_up']))}', 
+              style: pw.TextStyle(fontSize: 9)),
+          pw.SizedBox(height: 2),
+          pw.Container(width: 140, height: 1, color: PdfColors.black),
+        ],
+      ),
+    ),
+    pw.Container(
+      width: 140,
+      child: pw.Column(
+        crossAxisAlignment: pw.CrossAxisAlignment.center,
+        children: [
+          pw.Text('Physician Signature:', style: pw.TextStyle(fontSize: 9)),
+          pw.SizedBox(height: 12),
+          pw.Container(width: 140, height: 1, color: PdfColors.black),
+        ],
+      ),
+    ),
+  ],
+),
+         pw.Divider(),
           pw.SizedBox(height: 4),
           pw.Center(
-            child: pw.Text('--- CLINIC COPY ---',
+            child: pw.Text(isPatientCopy ? '--- PATIENT COPY ---' : '--- CLINIC COPY ---',
                 style: pw.TextStyle(fontWeight: pw.FontWeight.bold, fontSize: 9)),
           ),
         ],
       ),
+        ]
+      )
     );
   }
 
@@ -244,12 +272,12 @@ pw.Divider(),
     ),
       build: (context) => pw.Column(
         children: [
-          buildPrescriptionCopy(),
+          buildPrescriptionCopy(isPatientCopy: false),
           pw.SizedBox(height: 16),
           pw.Center(
               child: pw.Text('--- CUT HERE ---', style: pw.TextStyle(fontSize: 9))),
           pw.SizedBox(height: 16),
-          buildPrescriptionCopy(),
+          buildPrescriptionCopy(isPatientCopy: true),
         ],
       ),
     ),

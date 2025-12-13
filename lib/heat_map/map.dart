@@ -1,4 +1,3 @@
-// PRODUCTION-READY map.dart for Windows Desktop Installer - FIXED OSM
 import 'package:shc/heat_map/heat_map.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 import 'package:flutter/material.dart';
@@ -6,7 +5,6 @@ import 'package:flutter_map/flutter_map.dart';
 import 'package:latlong2/latlong.dart';
 import 'dart:math' as math;
 import 'package:shc/heat_map/normalization.dart';
-import 'package:http/http.dart' as http;
 
 class HeatMapScreen extends StatefulWidget {
   const HeatMapScreen({super.key});
@@ -25,103 +23,143 @@ class HeatMapScreenState extends State<HeatMapScreen> {
   Set<String> _selectedColors = {};
   String? _errorMessage;
   
-  final double _minZoom = 14.0;
+final double _minZoom = 14.0;
   final double _maxZoom = 18.0;
   List<dynamic> response = [];
-  
-  // Network diagnostics
-  bool _networkChecked = false;
-  bool _tilesLoadedSuccessfully = false;
 
-  void _zoomIn() {
+void _zoomIn() {
     setState(() {
       _currentZoom = (_currentZoom + 0.5).clamp(_minZoom, _maxZoom);
-      _mapController.move(_mapController.camera.center, _currentZoom);
+      _mapController.move(_mapController.center, _currentZoom);
     });
   }
 
   void _zoomOut() {
     setState(() {
       _currentZoom = (_currentZoom - 0.5).clamp(_minZoom, _maxZoom);
-      _mapController.move(_mapController.camera.center, _currentZoom);
+      _mapController.move(_mapController.center, _currentZoom);
     });
   }
-
-  void focusOnAreaByName(String query) {
-    final lowerQuery = query.toLowerCase();
-    final allAreas = [...barangays, ...municipalities];
-    Map<String, dynamic>? match;
-    
-    try {
-      match = allAreas.firstWhere(
-        (area) => (area["name"] as String).toLowerCase() == lowerQuery,
-      );
-    } catch (e) {
-      match = null;
-    }
-
-    if (match != null) {
-      final LatLng center = match["center"];
-      _mapController.move(center, 13);
-      setState(() {
-        selectedArea = match;
-        if (match != null) {
-          _loadSelectedAreaPatients(match);
+void focusOnAreaByName(String query) {
+  debugPrint('🎯 focusOnAreaByName called with: "$query"');
+  
+  if (query.isEmpty) {
+    debugPrint('❌ Query is empty');
+    return;
+  }
+  
+  final normalizer = NormalizationService();
+  final allAreas = [...barangays, ...municipalities];
+  debugPrint('📊 Total areas to search: ${allAreas.length}');
+  
+  Map<String, dynamic>? match;
+  
+  // Debug print
+  debugPrint('🔍 Searching for: "$query"');
+  
+  final trimmedQuery = query.trim();
+  
+  // Try to find exact match first (case-insensitive and trimmed)
+  try {
+    match = allAreas.firstWhere(
+      (area) {
+        final areaName = (area["name"] as String).trim();
+        final matches = areaName.toLowerCase() == trimmedQuery.toLowerCase();
+        if (matches) {
+          debugPrint('✅ Found exact match: $areaName');
         }
-      });
-    } else {
-      showDialog(
-        context: context,
-        builder: (BuildContext context) {
-          return AlertDialog(
-            shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
-            title: const Row(
-              children: [
-                Icon(Icons.error_outline, color: Colors.orange),
-                SizedBox(width: 8),
-                Text('Not Found', style: TextStyle(color: Colors.orange)),
-              ],
-            ),
-            content: Text("Location '$query' not found"),
-            actions: [
-              TextButton(
-                onPressed: () => Navigator.of(context).pop(),
-                child: const Text('OK'),
-              ),
-            ],
-          );
+        return matches;
+      },
+    );
+  } catch (e) {
+    debugPrint('⚠️ No exact match, trying normalized...');
+    // If no exact match, try normalized comparison
+    try {
+      final normalizedQuery = normalizer.normalizeBarangay(query);
+      debugPrint('🔄 Trying normalized: "$normalizedQuery"');
+      
+      match = allAreas.firstWhere(
+        (area) {
+          final areaName = area["name"] as String;
+          final normalizedAreaName = normalizer.normalizeBarangay(areaName);
+          
+          final matches = normalizedAreaName.toLowerCase() == normalizedQuery.toLowerCase();
+          if (matches) {
+            debugPrint('✅ Found normalized match: $areaName');
+          }
+          return matches;
         },
       );
+    } catch (e2) {
+      debugPrint('⚠️ No normalized match, trying partial...');
+      // Last resort: partial match
+      try {
+        debugPrint('🔄 Trying partial match');
+        match = allAreas.firstWhere(
+          (area) {
+            final areaName = (area["name"] as String).toLowerCase();
+            final partialMatch = areaName.contains(query.toLowerCase());
+            if (partialMatch) {
+              debugPrint('✅ Found partial match: ${area["name"]}');
+            }
+            return partialMatch;
+          },
+        );
+      } catch (e3) {
+        match = null;
+        debugPrint('❌ No match found for: "$query"');
+      }
     }
   }
 
-Future<bool> _checkNetworkConnectivity() async {
-    if (_networkChecked) return true;
+  if (match != null) {
+    final LatLng center = match["center"];
+    debugPrint('📍 Moving to: ${match["name"]} at $center');
+    debugPrint('🗺️ Current map center: ${_mapController.center}');
+    debugPrint('🔎 Current zoom: $_currentZoom');
     
+    // Move map and update selection
     try {
-      debugPrint('🌐 Testing network connectivity...');
-      
-      final response = await http.get(
-        Uri.parse('https://tile.openstreetmap.org/0/0/0.png'),
-        headers: {
-          'User-Agent': 'SPC-Social-Hygiene-Clinic/1.0.0 (Windows Desktop; +https://github.com/ArianeJavier/shc-app)',
-          'Referer': 'https://github.com/ArianeJavier/shc-app',
-        },
-      ).timeout(const Duration(seconds: 10));
-      
-      if (response.statusCode == 200) {
-        debugPrint('✅ Network OK: Status ${response.statusCode}');
-        _networkChecked = true;
-        return true;
-      }
-      
-      debugPrint('⚠️ Unexpected status: ${response.statusCode}');
-      return false;
+      _mapController.move(center, 15.5);
+      debugPrint('✅ Map move command sent');
     } catch (e) {
-      debugPrint('❌ Network check error: $e');
-      return false;
+      debugPrint('❌ Map move failed: $e');
     }
+    
+    setState(() {
+      selectedArea = match;
+      _loadSelectedAreaPatients(match!);
+      debugPrint('✅ Selected area updated in state');
+    });
+  } else {
+    // Show error dialog
+    debugPrint('⚠️ Showing error dialog');
+    if (!mounted) return;
+    showDialog(
+      context: context,
+      builder: (BuildContext context) {
+        return AlertDialog(
+          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+          title: const Row(
+            children: [
+              Icon(Icons.error_outline, color: Colors.orange),
+              SizedBox(width: 8),
+              Text('Not Found', style: TextStyle(color: Colors.orange)),
+            ],
+          ),
+          content: Text("Location '$query' not found in the map data"),
+          actions: [
+            TextButton(
+              onPressed: () => Navigator.of(context).pop(),
+              child: const Text('OK'),
+            ),
+          ],
+        );
+      },
+    );
   }
+}
+
 
   Future<void> fetchActiveCases() async {
     final normalizer = NormalizationService();
@@ -158,20 +196,21 @@ Future<bool> _checkNetworkConnectivity() async {
         .eq('active', true)
         .timeout(const Duration(seconds: 30));
 
-      final rswPatients = await Supabase.instance.client
-        .from('patient')
-        .select('''
-          patient_id,
-          first_name,
-          middle_name,
-          last_name,
-          suffix,
-          barangay,
-          city,
-          rsw,
-          patient_number,
-          work_address
-        ''')
+final rswPatients = await Supabase.instance.client
+  .from('patient')
+  .select('''
+    patient_id,
+    first_name,
+    middle_name,
+    last_name,
+    suffix,
+    barangay,
+    city,
+    rsw,
+    patient_number,
+    work_address,
+    work_barangay
+  ''')
         .eq('rsw', true)
         .timeout(const Duration(seconds: 30));
 
@@ -228,16 +267,16 @@ Future<bool> _checkNetworkConnectivity() async {
         }
       }
 
-      for (final patient in rswPatients) {
-        final patientId = patient['patient_id']?.toString() ?? '';
-        if (activePatientsWithRSW.contains(patientId)) continue;
-        
-        final rawBarangay = patient['barangay']?.toString() ?? '';
-        final normalizedWorkBarangay = normalizer.normalizeBarangay(rawBarangay);
+for (final patient in rswPatients) {
+  final patientId = patient['patient_id']?.toString() ?? '';
+  if (activePatientsWithRSW.contains(patientId)) continue;
+  
+  final rawWorkBarangay = patient['work_barangay']?.toString() ?? '';
+  final normalizedWorkBarangay = normalizer.normalizeBarangay(rawWorkBarangay);
 
-        rswByArea[normalizedWorkBarangay] = true;
-        rswCounts[normalizedWorkBarangay] = (rswCounts[normalizedWorkBarangay] ?? 0) + 1;
-      }
+  rswByArea[normalizedWorkBarangay] = true;
+  rswCounts[normalizedWorkBarangay] = (rswCounts[normalizedWorkBarangay] ?? 0) + 1;
+}
 
       response = latestPlans.values.toList();
 
@@ -286,7 +325,7 @@ Future<bool> _checkNetworkConnectivity() async {
     super.dispose();
   }
 
-  Future<void> _initializeMap() async {
+Future<void> _initializeMap() async {
     try {
       setState(() {
         _isLoading = true;
@@ -294,18 +333,6 @@ Future<bool> _checkNetworkConnectivity() async {
       });
 
       debugPrint('🔄 Initializing map...');
-
-      // Check network connectivity
-      final networkOk = await _checkNetworkConnectivity();
-      if (!networkOk) {
-        throw Exception(
-          'Cannot connect to map servers.\n\n'
-          'Please check:\n'
-          '• Internet connection is active\n'
-          '• Windows Firewall allows this app\n'
-          '• No antivirus blocking network access'
-        );
-      }
 
       final normalizer = NormalizationService();
       if (!normalizer.isLoaded) {
@@ -318,6 +345,8 @@ Future<bool> _checkNetworkConnectivity() async {
         setState(() {
           _isLoading = false;
         });
+        debugPrint('✅ Map initialization complete'); // ✅ ADD THIS
+
       }
     } catch (error) {
       debugPrint('❌ Map initialization error: $error');
@@ -421,9 +450,9 @@ Future<bool> _checkNetworkConnectivity() async {
     {"name": "Barangay III-C (Pob.)", "center": LatLng(14.06760141955377, 121.33032430115556), "cases": 0},
     {"name": "Barangay III-D (Pob.)", "center": LatLng(14.070211596691216, 121.33069898245267), "cases": 0},
     {"name": "Barangay III-E (Pob.)", "center": LatLng(14.071037595906951, 121.33352612314918), "cases": 0},
-    {"name": "BarangayIII-F (Pob.)", "center": LatLng(14.068163105757849, 121.32841683273408), "cases": 0},
+    {"name": "Barangay III-F (Pob.)", "center": LatLng(14.068163105757849, 121.32841683273408), "cases": 0},
     {"name": "Atisan", "center": LatLng(13.976305831991112, 121.27180179485288), "cases": 0},
-    {"name": "Bagong Bayan II-A (Pob.)", "center": LatLng(14.067428448671318, 121.31888039316972), "cases": 0},
+    
     {"name": "Bautista", "center": LatLng(13.99663359284645, 121.2773881507641), "cases": 0},
     {"name": "San Antonio I", "center": LatLng(14.012423429621688, 121.33859406117021), "cases": 0},
     {"name": "San Antonio II", "center": LatLng(13.995439746204347, 121.33058695103075), "cases": 0},
@@ -565,7 +594,7 @@ Future<bool> _checkNetworkConnectivity() async {
                   setState(() {
                     _isLoading = true;
                     _errorMessage = null;
-                    _networkChecked = false;
+                  
                   });
                   _initializeMap();
                 },
@@ -583,15 +612,15 @@ Future<bool> _checkNetworkConnectivity() async {
 
     return Row(
       children: [
-        // Left sidebar
-        Container(
-          width: 250,
-          padding: const EdgeInsets.all(16),
-          decoration: BoxDecoration(
-            color: Colors.grey[50],
-            border: Border(right: BorderSide(color: Colors.grey[300]!)),
-          ),
-          child: Column(
+      // Left sidebar
+Container(
+  width: 250,
+  padding: const EdgeInsets.all(16),
+  decoration: BoxDecoration(
+    color: Colors.grey[50],
+    border: Border(right: BorderSide(color: Colors.grey[300]!)),
+  ),
+  child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               const Text(
@@ -608,7 +637,7 @@ Future<bool> _checkNetworkConnectivity() async {
               _buildLegendItem('yellow', 'Moderate (3–5 cases)', Icons.location_pin),
               _buildLegendItem('orange', 'High (6–8 cases)', Icons.location_pin),
               _buildLegendItem('red', 'Critical (9+ cases)', Icons.location_pin),
-              _buildLegendItem('grey', 'RSW Patient Location', Icons.location_pin),
+              _buildLegendItem('grey', 'RSW Location', Icons.location_pin),
               
               const SizedBox(height: 24),
               
@@ -622,60 +651,72 @@ Future<bool> _checkNetworkConnectivity() async {
               
               const SizedBox(height: 12),
               
-              if (selectedArea != null) ...[
-                Container(
-                  padding: const EdgeInsets.all(12),
-                  decoration: BoxDecoration(
-                    color: Colors.white,
-                    borderRadius: BorderRadius.circular(8),
-                    border: Border.all(color: Colors.grey[300]!),
-                  ),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(
-                        selectedArea!['name'],
-                        style: const TextStyle(
-                          fontSize: 16,
-                          fontWeight: FontWeight.bold,
-                        ),
-                      ),
-                      const SizedBox(height: 12),
-                      if ((selectedArea!['cases'] ?? 0) > 0 && !_selectedColors.contains('grey'))
-                        Row(
-                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                          children: [
-                            const Text('Total Cases:'),
-                            Text(
-                              '${selectedArea!['cases']}',
-                              style: const TextStyle(
-                                fontWeight: FontWeight.bold,
-                                fontSize: 18,
-                              ),
-                            ),
-                          ],
-                        ),
-                      const SizedBox(height: 8),
-                      if ((selectedArea!['rsw_count'] ?? 0) > 0 && 
-                          (_selectedColors.isEmpty || _selectedColors.contains('grey')))
-                        Row(
-                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                          children: [
-                            const Text('RSW Patients:'),
-                            Text(
-                              '${selectedArea!['rsw_count']}',
-                              style: const TextStyle(
-                                fontWeight: FontWeight.bold,
-                                fontSize: 18,
-                                color: Colors.pink,
-                              ),
-                            ),
-                          ],
-                        ),
-                    ],
-                  ),
+if (selectedArea != null) ...[
+  Container(
+    width: double.infinity,
+    padding: const EdgeInsets.all(12),
+    decoration: BoxDecoration(
+      color: Colors.white,
+      borderRadius: BorderRadius.circular(8),
+      border: Border.all(color: Colors.grey[300]!),
+    ),
+    child: Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text(
+          selectedArea!['name'],
+          style: const TextStyle(
+            fontSize: 16,
+            fontWeight: FontWeight.bold,
+          ),
+        ),
+        const SizedBox(height: 12),
+        // Show cases if available
+        if ((selectedArea!['cases'] ?? 0) > 0 && !_selectedColors.contains('grey'))
+          Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              const Text('Total Cases:'),
+              Text(
+                '${selectedArea!['cases']}',
+                style: const TextStyle(
+                  fontWeight: FontWeight.bold,
+                  fontSize: 18,
                 ),
-              ]
+              ),
+            ],
+          )
+        // Show "No active cases" if no cases and not filtering by RSW
+        else if ((selectedArea!['cases'] ?? 0) == 0 && !_selectedColors.contains('grey'))
+          const Text(
+            'No active cases',
+            style: TextStyle(
+              color: Colors.grey,
+              fontSize: 14,
+              fontStyle: FontStyle.italic,
+            ),
+          ),
+        const SizedBox(height: 8),
+        if ((selectedArea!['rsw_count'] ?? 0) > 0 && 
+            (_selectedColors.isEmpty || _selectedColors.contains('grey')))
+          Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              const Text('RSW :'),
+              Text(
+                '${selectedArea!['rsw_count']}',
+                style: const TextStyle(
+                  fontWeight: FontWeight.bold,
+                  fontSize: 18,
+                  color: Colors.pink,
+                ),
+              ),
+            ],
+          ),
+      ],
+    ),
+  ),
+]
               else
                 const Text(
                   'Click a pin on the map',
@@ -694,45 +735,22 @@ Future<bool> _checkNetworkConnectivity() async {
             children: [
               FlutterMap(
                 mapController: _mapController,
-                options: MapOptions(
-                  initialCenter: const LatLng(14.0692, 121.3250),
-                  initialZoom: _currentZoom,
-                  onTap: (tapPosition, point) {
-                    _selectNearestArea(point);
-                  },
-                  minZoom: _minZoom,
-                  maxZoom: _maxZoom,
-                  interactionOptions: const InteractionOptions(
-                    flags: InteractiveFlag.all,
-                  ),
-                ),
-                children: [
-                 TileLayer(
-    urlTemplate: 'https://tile.openstreetmap.org/{z}/{x}/{y}.png',
-    userAgentPackageName: 'com.spc.shc',
-    tileProvider: NetworkTileProvider(
-      headers: {
-        'User-Agent': 'SPC-Social-Hygiene-Clinic/1.0.0 (Windows Desktop; +https://github.com/ArianeJavier/shc-app)',
-        'Referer': 'https://github.com/ArianeJavier/shc-app',
-      },
-    ),
-    maxNativeZoom: 19,
-    maxZoom: 19,  keepBuffer: 4,
-                    panBuffer: 2,
-                    backgroundColor: Colors.grey[200],
-                    errorTileCallback: (tile, error, stackTrace) {
-                      debugPrint('❌ Tile load failed [$tile $error');
-                      setState(() {
-                        _tilesLoadedSuccessfully = false;
-                      });
-                    },
-                    tileDisplay: TileDisplay.fadeIn(
-                      duration: const Duration(milliseconds: 200),
-                    ),
-                  ),
-                  
-                  MarkerLayer(markers: _buildHeatMarkers()),
-                ],
+               options: MapOptions(
+              center: const LatLng(14.0692, 121.3250),
+              zoom: _currentZoom,
+              onTap: (_, point) {
+                _selectNearestArea(point);
+              },
+              minZoom: _minZoom,
+              maxZoom: _maxZoom,
+            ),
+               children: [
+ TileLayer(
+  urlTemplate: 'https://services.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}',
+  userAgentPackageName: 'com.example.heatmap',
+),
+MarkerLayer(markers: _buildHeatMarkers()),
+],
               ),
 
               // Zoom controls

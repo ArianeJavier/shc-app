@@ -140,14 +140,14 @@ class RSWManager {
                   }
 
                   try {
-                    await supabase.from('patient').update({
-                      'rsw': true,
-                      'work_address': workAddressController.text.toUpperCase(),
-                      'barangay': barangayController.text.toUpperCase(),
-                      'city': 'SAN PABLO CITY',
-                      'last_rsw_visit_date':
-                          selectedDate?.toIso8601String().split('T').first,
-                    }).eq('patient_id', patientId);
+await supabase.from('patient').update({
+  'rsw': true,
+  'work_address': workAddressController.text.toUpperCase(),
+  'work_barangay': barangayController.text.toUpperCase(),
+  'work_city': cityController.text.toUpperCase(),
+  'last_rsw_visit_date':
+      selectedDate?.toIso8601String().split('T').first,
+}).eq('patient_id', patientId);
 
                     if (context.mounted) {
                       Navigator.pop(context, true);
@@ -302,11 +302,13 @@ class RSWManager {
                   try {
                     if (currentRSWStatus) {
                       // Remove RSW status
-                      await supabase.from('patient').update({
-                        'rsw': false,
-                        'work_address': null,
-                        'last_rsw_visit_date': null,
-                      }).eq('patient_id', patientId);
+await supabase.from('patient').update({
+  'rsw': false,
+  'work_address': null,
+  'work_barangay': null,
+  'work_city': null,
+  'last_rsw_visit_date': null,
+}).eq('patient_id', patientId);
                     } else {
                       // Validate required fields
                       workAddressError = null;
@@ -331,14 +333,14 @@ class RSWManager {
                       }
 
                       // Add RSW status
-                      await supabase.from('patient').update({
-                        'rsw': true,
-                        'work_address': workAddressController.text.toUpperCase(),
-                        'barangay': barangayController.text.toUpperCase(),
-                        'city': cityController.text.toUpperCase(),
-                        'last_rsw_visit_date':
-                            selectedDate?.toIso8601String().split('T').first,
-                      }).eq('patient_id', patientId);
+await supabase.from('patient').update({
+  'rsw': true,
+  'work_address': workAddressController.text.toUpperCase(),
+  'work_barangay': barangayController.text.toUpperCase(),
+  'work_city': cityController.text.toUpperCase(),
+  'last_rsw_visit_date':
+      selectedDate?.toIso8601String().split('T').first,
+}).eq('patient_id', patientId);
                     }
 
                     if (context.mounted) {
@@ -507,21 +509,21 @@ class RSWManager {
           // Row 2: Barangay and City
           Row(
             children: [
-              Expanded(
-                child: _buildInfoBox(
-                  icon: Icons.location_on_outlined,
-                  label: 'Barangay',
-                  value: patient['barangay']?.toString() ?? '',
-                ),
-              ),
-              const SizedBox(width: 16),
-              Expanded(
-                child: _buildInfoBox(
-                  icon: Icons.location_city_outlined,
-                  label: 'City/Municipality',
-                  value: patient['city']?.toString() ?? '',
-                ),
-              ),
+             Expanded(
+  child: _buildInfoBox(
+    icon: Icons.location_on_outlined,
+    label: 'Barangay',
+    value: patient['work_barangay']?.toString() ?? '',
+  ),
+),
+const SizedBox(width: 16),
+Expanded(
+  child: _buildInfoBox(
+    icon: Icons.location_city_outlined,
+    label: 'City/Municipality',
+    value: patient['work_city']?.toString() ?? '',
+  ),
+),
             ],
           ),
         ],

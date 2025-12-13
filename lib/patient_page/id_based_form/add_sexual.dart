@@ -5,20 +5,19 @@ import 'package:shc/patient_page/id_based_form/add_symptoms.dart';
 
 class SexualHealthPage extends StatefulWidget {
   final String patientId;
-  final Map<String, dynamic> formData; // shared data
+  final Map<String, dynamic> formData;
   final String patientGender;
 
   const SexualHealthPage({
     super.key,
     required this.patientId,
     required this.formData,
-    required this.patientGender, // NEW
+    required this.patientGender,
   });
 
   @override
   State<SexualHealthPage> createState() => _SexualHealthPageState();
 }
-
 
 class _SexualHealthPageState extends State<SexualHealthPage> {
   final _formKey = GlobalKey<FormState>();
@@ -26,7 +25,15 @@ class _SexualHealthPageState extends State<SexualHealthPage> {
   final service = SupabaseServices();
   bool get isMale => widget.patientGender.toLowerCase() == 'male';
 
+  // Track unsaved changes
+  bool _hasUnsavedChanges = false;
+
+  // Controllers for text fields
   TextEditingController dateController = TextEditingController();
+  TextEditingController _numberOfPartnersController = TextEditingController();
+  TextEditingController _unprotectedSexController = TextEditingController();
+  TextEditingController _menstrualHistoryController = TextEditingController();
+  TextEditingController _pregnancyHistoryController = TextEditingController();
   List<TextEditingController> contraceptiveControllers = [];
 
   // Theme colors
@@ -35,17 +42,92 @@ class _SexualHealthPageState extends State<SexualHealthPage> {
   static const Color cardColor = Colors.white;
 
   @override
+  void initState() {
+    super.initState();
+    // Add listeners to all main controllers
+    dateController.addListener(_markAsChanged);
+    _numberOfPartnersController.addListener(_markAsChanged);
+    _unprotectedSexController.addListener(_markAsChanged);
+    _menstrualHistoryController.addListener(_markAsChanged);
+    _pregnancyHistoryController.addListener(_markAsChanged);
+  }
+
+  @override
   void dispose() {
     dateController.dispose();
+    _numberOfPartnersController.dispose();
+    _unprotectedSexController.dispose();
+    _menstrualHistoryController.dispose();
+    _pregnancyHistoryController.dispose();
     for (var controller in contraceptiveControllers) {
       controller.dispose();
     }
     super.dispose();
   }
 
+  void _markAsChanged() {
+    if (!_hasUnsavedChanges) {
+      setState(() {
+        _hasUnsavedChanges = true;
+      });
+    }
+  }
+
+Future<bool> _onWillPop() async {
+    // Check if any field actually has content
+    bool hasContent = dateController.text.trim().isNotEmpty ||
+        _numberOfPartnersController.text.trim().isNotEmpty ||
+        _unprotectedSexController.text.trim().isNotEmpty ||
+        _menstrualHistoryController.text.trim().isNotEmpty ||
+        _pregnancyHistoryController.text.trim().isNotEmpty ||
+        contraceptiveControllers.any((c) => c.text.trim().isNotEmpty);
+    
+    if (!hasContent) {
+      return true; // Allow back navigation if no content
+    }
+
+    // Show confirmation dialog
+    final result = await showDialog<bool>(
+      context: context,
+      builder: (context) => AlertDialog(
+         backgroundColor: Colors.white,
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+        title: const Row(
+          children: [
+            Icon(Icons.warning_amber_rounded, color: Colors.red),
+            SizedBox(width: 8),
+            Text('Unsaved Changes', style: TextStyle(color: Colors.red)),
+          ],
+        ),
+        content: const Text(
+          'You have unsaved changes in the sexual and reproductive health form. All entered data will be lost if you go back. Are you sure you want to leave?',
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.of(context).pop(false),
+            child: const Text('Cancel'),
+          ),
+          ElevatedButton(
+            onPressed: () => Navigator.of(context).pop(true),
+            style: ElevatedButton.styleFrom(
+              backgroundColor: Colors.red,
+              foregroundColor: Colors.white,
+            ),
+            child: const Text('Leave'),
+          ),
+        ],
+      ),
+    );
+
+    return result ?? false;
+  }
+
   void _addContraceptiveField() {
     setState(() {
-      contraceptiveControllers.add(TextEditingController());
+      final newController = TextEditingController();
+      newController.addListener(_markAsChanged);
+      contraceptiveControllers.add(newController);
+      _markAsChanged();
     });
   }
 
@@ -53,6 +135,7 @@ class _SexualHealthPageState extends State<SexualHealthPage> {
     setState(() {
       contraceptiveControllers[index].dispose();
       contraceptiveControllers.removeAt(index);
+      _markAsChanged();
     });
   }
 
@@ -72,10 +155,9 @@ class _SexualHealthPageState extends State<SexualHealthPage> {
 
       // Gender check - use the class-level isMale getter
       if (isMale) {
-      data['menstrual_history'] = 'Not Applicable';
-      data['pregnancy_history'] = 'Not Applicable';
+        data['menstrual_history'] = 'Not Applicable';
+        data['pregnancy_history'] = 'Not Applicable';
       }
-
 
       // Build map for DB insert
       final sexualData = {
@@ -88,6 +170,11 @@ class _SexualHealthPageState extends State<SexualHealthPage> {
 
       // Merge into formData for continuity
       widget.formData.addAll(sexualData);
+
+      // Mark as saved before navigating
+      setState(() {
+        _hasUnsavedChanges = false;
+      });
 
       // Navigate forward
       Navigator.push(
@@ -111,6 +198,7 @@ class _SexualHealthPageState extends State<SexualHealthPage> {
     );
     if (picked != null) {
       dateController.text = DateFormat('yyyy-MM-dd').format(picked);
+      _markAsChanged();
     }
   }
 
@@ -248,8 +336,8 @@ class _SexualHealthPageState extends State<SexualHealthPage> {
         ),
         const SizedBox(height: 12),
         const Text(
-          'Note: Skipping this part will automatically No Contraceptives.',
-          style: const TextStyle(
+          'Note: Skipping this part will automatically set to No Contraceptives.',
+          style: TextStyle(
             fontSize: 15,
             color: Colors.grey,
             fontStyle: FontStyle.italic,
@@ -309,6 +397,7 @@ class _SexualHealthPageState extends State<SexualHealthPage> {
                       setState(() {
                         contraceptiveControllers[index].dispose();
                         contraceptiveControllers.removeAt(index);
+                        _markAsChanged();
                       });
                     },
                   ),
@@ -319,11 +408,7 @@ class _SexualHealthPageState extends State<SexualHealthPage> {
 
         // Add button
         ElevatedButton.icon(
-          onPressed: () {
-            setState(() {
-              contraceptiveControllers.add(TextEditingController());
-            });
-          },
+          onPressed: _addContraceptiveField,
           icon: const Icon(Icons.add),
           label: const Text('Add'),
           style: ElevatedButton.styleFrom(
@@ -338,73 +423,73 @@ class _SexualHealthPageState extends State<SexualHealthPage> {
 
   @override
   Widget build(BuildContext context) {
-    // Determine gender from formData
-
-    return Scaffold(
-      backgroundColor: backgroundColor,
-      body: SafeArea(
-        child: Column(
-          children: [
-            // Header
-            Container(
-              width: double.infinity,
-              padding: const EdgeInsets.all(24),
-              decoration: const BoxDecoration(
-                color: primaryColor,
-                borderRadius: BorderRadius.only(
-                  bottomLeft: Radius.circular(24),
-                  bottomRight: Radius.circular(24),
-                ),
-              ),
-              child: Column(
-                children: [
-                  const Text(
-                    'Sexual and Reproductive Form',
-                    style: TextStyle(
-                      fontWeight: FontWeight.bold,
-                      fontSize: 24,
-                      color: Colors.white,
-                    ),
+    return WillPopScope(
+      onWillPop: _onWillPop,
+      child: Scaffold(
+        backgroundColor: backgroundColor,
+        body: SafeArea(
+          child: Column(
+            children: [
+              // Header
+              Container(
+                width: double.infinity,
+                padding: const EdgeInsets.all(24),
+                decoration: const BoxDecoration(
+                  color: primaryColor,
+                  borderRadius: BorderRadius.only(
+                    bottomLeft: Radius.circular(24),
+                    bottomRight: Radius.circular(24),
                   ),
-                  const SizedBox(height: 8),
-                  Container(
-                    padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
-                    decoration: BoxDecoration(
-                      color: Colors.white.withOpacity(0.2),
-                      borderRadius: BorderRadius.circular(20),
-                    ),
-                    child: const Text(
-                      '3 of 5',
+                ),
+                child: Column(
+                  children: [
+                    const Text(
+                      'Sexual and Reproductive Form',
                       style: TextStyle(
-                        fontSize: 14,
+                        fontWeight: FontWeight.bold,
+                        fontSize: 24,
                         color: Colors.white,
-                        fontWeight: FontWeight.w600,
                       ),
                     ),
-                  ),
-                ],
+                    const SizedBox(height: 8),
+                    Container(
+                      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+                      decoration: BoxDecoration(
+                        color: Colors.white.withOpacity(0.2),
+                        borderRadius: BorderRadius.circular(20),
+                      ),
+                      child: const Text(
+                        '3 of 5',
+                        style: TextStyle(
+                          fontSize: 14,
+                          color: Colors.white,
+                          fontWeight: FontWeight.w600,
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
               ),
-            ),
 
-            // Form Content
-            Expanded(
-              child: Padding(
-                padding: const EdgeInsets.all(20),
-                child: Card(
-                  elevation: 4,
-                  color: cardColor,
-                  shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(16),
-                  ),
-                  child: Form(
-                    key: _formKey,
-                    child: Column(
-                      children: [
-                        Expanded(
-                          child: SingleChildScrollView(
-                            padding: const EdgeInsets.all(24),
-                            child: Column(
-                              crossAxisAlignment: CrossAxisAlignment.start,
+              // Form Content
+              Expanded(
+                child: Padding(
+                  padding: const EdgeInsets.all(20),
+                  child: Card(
+                    elevation: 4,
+                    color: cardColor,
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(16),
+                    ),
+                    child: Form(
+                      key: _formKey,
+                      child: Column(
+                        children: [
+                          Expanded(
+                            child: SingleChildScrollView(
+                              padding: const EdgeInsets.all(24),
+                              child: Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
                                 children: [
                                   const Text(
                                     'III. Sexual and Reproductive Health',
@@ -433,6 +518,7 @@ class _SexualHealthPageState extends State<SexualHealthPage> {
                                           keyboardType: TextInputType.number,
                                           onSaved: (v) => data['number_of_sex_partner'] =
                                               int.tryParse(v ?? '0') ?? 0,
+                                          controller: _numberOfPartnersController,
                                         ),
                                       ),
                                       const SizedBox(width: 16),
@@ -449,6 +535,7 @@ class _SexualHealthPageState extends State<SexualHealthPage> {
                                           maxLines: 3,
                                           onSaved: (v) =>
                                               data['history_of_unprotected_sex'] = v,
+                                          controller: _unprotectedSexController,
                                         ),
                                       ),
                                     ],
@@ -472,6 +559,7 @@ class _SexualHealthPageState extends State<SexualHealthPage> {
                                       validator: (v) => v == null || v.trim().isEmpty ? 'This field is required' : null,
                                       maxLines: 3,
                                       onSaved: (v) => data['menstrual_history'] = v,
+                                      controller: _menstrualHistoryController,
                                     ),
                                     const SizedBox(height: 20),
                                   ],
@@ -489,6 +577,7 @@ class _SexualHealthPageState extends State<SexualHealthPage> {
                                       validator: (v) => v == null || v.trim().isEmpty ? 'This field is required' : null,
                                       maxLines: 3,
                                       onSaved: (v) => data['pregnancy_history'] = v,
+                                      controller: _pregnancyHistoryController,
                                     ),
                                     const SizedBox(height: 24),
                                   ],
@@ -496,86 +585,93 @@ class _SexualHealthPageState extends State<SexualHealthPage> {
                                   // Contraceptives Section
                                   _buildContraceptiveSection(),
                                 ],
+                              ),
                             ),
                           ),
-                        ),
 
-                        // Action Buttons
-                        Container(
-                          padding: const EdgeInsets.all(24),
-                          decoration: BoxDecoration(
-                            color: Colors.grey.shade50,
-                            borderRadius: const BorderRadius.only(
-                              bottomLeft: Radius.circular(16),
-                              bottomRight: Radius.circular(16),
+                         // Action Buttons
+Container(
+  padding: const EdgeInsets.all(24),
+  decoration: BoxDecoration(
+    color: Colors.grey.shade50,
+    borderRadius: const BorderRadius.only(
+      bottomLeft: Radius.circular(16),
+      bottomRight: Radius.circular(16),
+    ),
+  ),
+  child: Row(
+    children: [
+      Expanded(
+        child: OutlinedButton(
+          onPressed: () async {
+            // ✅ Manually check for unsaved changes before popping
+            bool shouldPop = await _onWillPop();
+            if (shouldPop && mounted) {
+              Navigator.pop(context);
+            }
+          },
+          style: OutlinedButton.styleFrom(
+                                      foregroundColor: primaryColor,
+                                      side: const BorderSide(
+                                        color: primaryColor,
+                                        width: 2,
+                                      ),
+                                      padding:
+                                          const EdgeInsets.symmetric(vertical: 16),
+                                      shape: RoundedRectangleBorder(
+                                        borderRadius: BorderRadius.circular(8),
+                                      ),
+                                    ),
+                                    child: const Text(
+                                      'Back',
+                                      style: TextStyle(
+                                        fontSize: 16,
+                                        fontWeight: FontWeight.w600,
+                                      ),
+                                    ),
+                                  ),
+                                ),
+                                const SizedBox(width: 16),
+                                Expanded(
+                                  child: ElevatedButton(
+                                    onPressed: () {
+                                      // If male, auto-set hidden fields
+                                      if (isMale) {
+                                        data['menstrual_history'] = 'Not Applicable';
+                                        data['pregnancy_history'] = 'Not Applicable';
+                                      }
+                                      _submitForm();
+                                    },
+                                    style: ElevatedButton.styleFrom(
+                                      backgroundColor: primaryColor,
+                                      foregroundColor: Colors.white,
+                                      padding:
+                                          const EdgeInsets.symmetric(vertical: 16),
+                                      shape: RoundedRectangleBorder(
+                                        borderRadius: BorderRadius.circular(8),
+                                      ),
+                                      elevation: 2,
+                                    ),
+                                    child: const Text(
+                                      'Continue',
+                                      style: TextStyle(
+                                        fontSize: 16,
+                                        fontWeight: FontWeight.w600,
+                                      ),
+                                    ),
+                                  ),
+                                ),
+                              ],
                             ),
                           ),
-                          child: Row(
-                            children: [
-                              Expanded(
-                                child: OutlinedButton(
-                                  onPressed: () => Navigator.pop(context),
-                                  style: OutlinedButton.styleFrom(
-                                    foregroundColor: primaryColor,
-                                    side: const BorderSide(
-                                      color: primaryColor,
-                                      width: 2,
-                                    ),
-                                    padding:
-                                        const EdgeInsets.symmetric(vertical: 16),
-                                    shape: RoundedRectangleBorder(
-                                      borderRadius: BorderRadius.circular(8),
-                                    ),
-                                  ),
-                                  child: const Text(
-                                    'Back',
-                                    style: TextStyle(
-                                      fontSize: 16,
-                                      fontWeight: FontWeight.w600,
-                                    ),
-                                  ),
-                                ),
-                              ),
-                              const SizedBox(width: 16),
-                              Expanded(
-                                child: ElevatedButton(
-                                  onPressed: () {
-                                    // If male, auto-set hidden fields
-                                    if (isMale) {
-                                      data['menstrual_history'] = 'Not Applicable';
-                                      data['pregnancy_history'] = 'Not Applicable';
-                                    }
-                                    _submitForm();
-                                  },
-                                  style: ElevatedButton.styleFrom(
-                                    backgroundColor: primaryColor,
-                                    foregroundColor: Colors.white,
-                                    padding:
-                                        const EdgeInsets.symmetric(vertical: 16),
-                                    shape: RoundedRectangleBorder(
-                                      borderRadius: BorderRadius.circular(8),
-                                    ),
-                                    elevation: 2,
-                                  ),
-                                  child: const Text(
-                                    'Continue',
-                                    style: TextStyle(
-                                      fontSize: 16,
-                                      fontWeight: FontWeight.w600,
-                                    ),
-                                  ),
-                                ),
-                              ),
-                            ],
-                          ),
-                        ),
-                      ],
+                        ],
+                      ),
                     ),
                   ),
                 ),
               ),
-            ),
-          ],
+            ],
+          ),
         ),
       ),
     );

@@ -9,6 +9,7 @@ import 'package:shc/patient_page/patient_page.dart';
 import 'package:shc/appointment_page/appointment_page.dart';
 import 'package:shc/heat_map/heat_map.dart';
 import 'package:shc/login_page/admin_session.dart';
+import 'package:lottie/lottie.dart';
 
 class Dashboard extends StatefulWidget {
   const Dashboard({super.key});
@@ -720,6 +721,7 @@ setState(() {
                       // Header
                       Row(
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           const Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
@@ -810,11 +812,31 @@ setState(() {
                         ),
 
                       
-                      const SizedBox(height: 32),
-                      
-                      if (isLoading)
-                        const Center(child: CircularProgressIndicator())
-                      else ...[
+const SizedBox(height: 32),
+
+if (isLoading)
+  SizedBox(
+    height: 400,
+    child: Center(
+      child: Column(
+        mainAxisAlignment: MainAxisAlignment.center,
+        children: [
+          const CircularProgressIndicator(
+            color: Color(0xFFB60825),
+          ),
+          const SizedBox(height: 16),
+          Text(
+            'Loading dashboard data...',
+            style: TextStyle(
+              color: Colors.grey[600],
+              fontSize: 14,
+            ),
+          ),
+        ],
+      ),
+    ),
+  )
+else ...[
                         // Top Stats Row
                         Row(
                           children: [
@@ -971,31 +993,10 @@ setState(() {
                                           Expanded(
                                             child: Container(
                                               margin: const EdgeInsets.all(20),
-                                              decoration: BoxDecoration(
-                                                color: const Color(0xFFF7FAFC),
-                                                borderRadius: BorderRadius.circular(12),
-                                                border: Border.all(
-                                                  color: Colors.grey.withOpacity(0.2),
-                                                ),
-                                              ),
-                                              child: const Center(
-                                                child: Column(
-                                                  mainAxisAlignment: MainAxisAlignment.center,
-                                                  children: [
-                                                    Icon(
-                                                      Icons.map_outlined,
-                                                      size: 48,
-                                                      color: Color(0xFF718096),
-                                                    ),
-                                                    SizedBox(height: 8),
-                                                    Text(
-                                                      'Pin Map Preview',
-                                                      style: TextStyle(
-                                                        color: Color(0xFF718096),
-                                                        fontWeight: FontWeight.w500,
-                                                      ),
-                                                    ),
-                                                  ],
+                                              child: Center(
+                                                child: Lottie.asset(
+                                                  'assets/lottie/Maps.json',
+                                                  fit: BoxFit.contain,
                                                 ),
                                               ),
                                             ),
@@ -1051,32 +1052,30 @@ setState(() {
                                           ],
                                         ),
 
-                                        const SizedBox(height: 24),
+                                       const SizedBox(height: 24),
 
-                                        SizedBox(
-                                          height: 320,
-                                          child: _diagnosisCounts.isEmpty
-                                              ? const Center(
-                                                  child: Text(
-                                                    "No diagnosis data available",
-                                                    style: TextStyle(color: Colors.grey),
-                                                  ),
-                                                )
-                                              : Scrollbar(
-                                                  child: ListView.builder(
-                                                    itemCount: _diagnosisCounts.length,
-                                                    itemBuilder: (context, index) {
-                                                      final diagnosis = _diagnosisCounts[index];
+SizedBox(
+  height: 255, // Fixed height to match Civil Status card
+  child: _diagnosisCounts.isEmpty
+      ? const Center(
+          child: Text(
+            "No diagnosis data available",
+            style: TextStyle(color: Colors.grey),
+          ),
+        )
+      : ListView.builder(
+          itemCount: _diagnosisCounts.length,
+          itemBuilder: (context, index) {
+            final diagnosis = _diagnosisCounts[index];
 
-                                                      return _buildCaseItem(
-                                                        diagnosis['diagnosis_inf'],
-                                                        diagnosis['patient_count'],
-                                                        _getCaseColor(diagnosis['patient_count']),
-                                                      );
-                                                    },
-                                                  ),
-                                                ),
-                                        ),
+            return _buildCaseItem(
+              diagnosis['diagnosis_inf'],
+              diagnosis['patient_count'],
+              _getCaseColor(diagnosis['patient_count']),
+            );
+          },
+        ),
+),
                                       ],
                                     ),
                                   )

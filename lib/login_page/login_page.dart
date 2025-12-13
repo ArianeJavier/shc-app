@@ -58,74 +58,101 @@ class _AdminLoginPageState extends State<AdminLoginPage> with TickerProviderStat
     _animationController.forward();
   }
 
-  @override
-  void dispose() {
-    _lockTimer?.cancel();
-    _animationController.dispose();
-    _emailController.dispose();
-    _passwordController.dispose();
-    _forgotEmailController.dispose();
-    _newPasswordController.dispose();
-    _confirmPasswordController.dispose();
-    super.dispose();
-  }
+@override
+void dispose() {
+  _lockTimer?.cancel();
+  _verifyLockTimer?.cancel();  // ✅ Dagdag ito - nalimutan i-cancel
+  _animationController.dispose();
+  _emailController.dispose();
+  _passwordController.dispose();
+  _forgotEmailController.dispose();
+  _newPasswordController.dispose();
+  _confirmPasswordController.dispose();
+  super.dispose();
+}
 
-  void _startLockout() {
-    setState(() {
-      _isLocked = true;
-      _remainingLockTime = Duration(minutes: _lockMinutes);
-    });
+void _startLockout() {
+  _lockTimer?.cancel();
+  _lockTimer = null;
+  
+  if (!mounted) return;
+  
+  _isLocked = true;
+  _remainingLockTime = Duration(minutes: _lockMinutes);
+  
+  // Force a single setState
+  WidgetsBinding.instance.addPostFrameCallback((_) {
+    if (mounted) {
+      setState(() {});
+    }
+  });
 
-    // Cancel any existing timer first
-    _lockTimer?.cancel();
+  _lockTimer = Timer.periodic(const Duration(seconds: 1), (timer) {
+    if (!mounted) {
+      timer.cancel();
+      return;
+    }
 
-    // Start a new periodic timer
-    _lockTimer = Timer.periodic(const Duration(seconds: 1), (timer) {
-      setState(() {
-        final secondsLeft = _remainingLockTime.inSeconds - 1;
+    final secondsLeft = _remainingLockTime.inSeconds - 1;
 
-        if (secondsLeft <= 0) {
-          _isLocked = false;
-          _loginAttempts = 0;
-          _lockMinutes += 5; // Increment lock time for next offense
-          timer.cancel(); // Cancel this timer instance directly
-        } else {
-          _remainingLockTime = Duration(seconds: secondsLeft);
-        }
-      });
-    });
-  }
-
-  void _startVerifyLockout() {
-    // Start lockout
-    setState(() {
-      _isVerifyLocked = true;
-      _verifyRemainingLockTime = Duration(minutes: _verifyLockMinutes);
-    });
-
-    // Cancel any existing timer to avoid multiple timers running
-    _verifyLockTimer?.cancel();
-
-    // Create a periodic timer that updates every second
-    _verifyLockTimer = Timer.periodic(const Duration(seconds: 1), (timer) {
-      final secondsLeft = _verifyRemainingLockTime.inSeconds - 1;
-
-      if (secondsLeft <= 0) {
-        // Unlock the field
-        setState(() {
-          _isVerifyLocked = false;
-          _verifyEmailAttempts = 0; // reset attempts
-          _verifyLockMinutes += 5;  // increment next lock duration
-        });
-        timer.cancel(); // stop the timer
-      } else {
-        // Update remaining lock time
-        setState(() {
-          _verifyRemainingLockTime = Duration(seconds: secondsLeft);
-        });
+    if (secondsLeft <= 0) {
+      _isLocked = false;
+      _loginAttempts = 0;
+      _lockMinutes += 5;
+      timer.cancel();
+      
+      if (mounted) {
+        setState(() {});
       }
-    });
-  }
+    } else {
+      _remainingLockTime = Duration(seconds: secondsLeft);
+      if (mounted) {
+        setState(() {});
+      }
+    }
+  });
+}
+
+void _startVerifyLockout() {
+  _verifyLockTimer?.cancel();
+  _verifyLockTimer = null;
+  
+  if (!mounted) return;
+  
+  _isVerifyLocked = true;
+  _verifyRemainingLockTime = Duration(minutes: _verifyLockMinutes);
+  
+  WidgetsBinding.instance.addPostFrameCallback((_) {
+    if (mounted) {
+      setState(() {});
+    }
+  });
+
+  _verifyLockTimer = Timer.periodic(const Duration(seconds: 1), (timer) {
+    if (!mounted) {
+      timer.cancel();
+      return;
+    }
+
+    final secondsLeft = _verifyRemainingLockTime.inSeconds - 1;
+
+    if (secondsLeft <= 0) {
+      _isVerifyLocked = false;
+      _verifyEmailAttempts = 0;
+      _verifyLockMinutes += 5;
+      timer.cancel();
+      
+      if (mounted) {
+        setState(() {});
+      }
+    } else {
+      _verifyRemainingLockTime = Duration(seconds: secondsLeft);
+      if (mounted) {
+        setState(() {});
+      }
+    }
+  });
+}
 
   Future<void> _login() async {
     if (_isLocked) {
@@ -1006,14 +1033,18 @@ class _AdminLoginPageState extends State<AdminLoginPage> with TickerProviderStat
                     ],
                   ),
                   child: ElevatedButton(
-                    onPressed: (_isLoading || _isLocked) ? null : _login,
-                    style: ElevatedButton.styleFrom(
-                      backgroundColor: Colors.transparent,
-                      shadowColor: Colors.transparent,
-                      shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(12),
-                      ),
-                    ),
+  onPressed: (_isLoading || _isLocked) ? null : () {
+    if (_formKey.currentState!.validate()) {
+      _login();
+    }
+  },
+  style: ElevatedButton.styleFrom(
+    backgroundColor: Colors.transparent,
+    shadowColor: Colors.transparent,
+    shape: RoundedRectangleBorder(
+      borderRadius: BorderRadius.circular(12),
+    ),
+  ),
                     child: _isLoading
                         ? const SizedBox(
                             width: 24,
@@ -1036,67 +1067,59 @@ class _AdminLoginPageState extends State<AdminLoginPage> with TickerProviderStat
                 
                 const SizedBox(height: 24),
 
-                Container(
-                  height: 56,
-                  decoration: BoxDecoration(
-                    gradient: const LinearGradient(
-                      colors: [
-                        Color.fromARGB(255, 255, 255, 255),
-                        Color.fromARGB(255, 250, 234, 234),
-                      ],
-                    ),
-                    borderRadius: BorderRadius.circular(12),
-                    boxShadow: [
-                      BoxShadow(
-                        color: const Color(0xFFB60825).withOpacity(0.3),
-                        spreadRadius: 0,
-                        blurRadius: 12,
-                        offset: const Offset(0, 4),
-                      ),
-                    ],
-                  ),
-                  child: ElevatedButton(
-                    onPressed: () {
-                      setState(() => _isForgotPassword = true);
-                    },
-                    style: ElevatedButton.styleFrom(
-                      backgroundColor: Colors.transparent,
-                      shadowColor: Colors.transparent,
-                      shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(12),
-                      ),
-                    ),
-                    child: _isLoading
-                        ? const SizedBox(
-                            width: 24,
-                            height: 24,
-                            child: CircularProgressIndicator(
-                              strokeWidth: 2,
-                              valueColor: AlwaysStoppedAnimation<Color>(Color.fromARGB(255, 98, 98, 98)),
-                            ),
-                          )
-                        : const Text(
-                            'Forgot Password',
-                            style: TextStyle(
-                              fontSize: 16,
-                              fontWeight: FontWeight.w600,
-                              color: Color.fromARGB(255, 132, 79, 79),
-                            ),
-                          ),
-                  ),
-                ),
+ Container(
+  height: 56,
+  decoration: BoxDecoration(
+    gradient: const LinearGradient(
+      colors: [
+        Color.fromARGB(255, 255, 255, 255),
+        Color.fromARGB(255, 250, 234, 234),
+      ],
+    ),
+    borderRadius: BorderRadius.circular(12),
+    boxShadow: [
+      BoxShadow(
+        color: const Color(0xFFB60825).withOpacity(0.3),
+        spreadRadius: 0,
+        blurRadius: 12,
+        offset: const Offset(0, 4),
+      ),
+    ],
+  ),
+  child: ElevatedButton(
+    onPressed: _isLocked ? null : () {
+      setState(() => _isForgotPassword = true);
+    },
+    style: ElevatedButton.styleFrom(
+      backgroundColor: Colors.transparent,
+      shadowColor: Colors.transparent,
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(12),
+      ),
+      tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+    ),
+    child: const Text(
+      'Forgot Password',
+      style: TextStyle(
+        fontSize: 16,
+        fontWeight: FontWeight.w600,
+        color: Color.fromARGB(255, 132, 79, 79),
+      ),
+    ),
+  ),
+),
 
-                const SizedBox(height: 24,),
-                
-                // Footer text
-                const Text(
-                  'Secure access to your healthcare management system',
-                  style: TextStyle(
-                    fontSize: 12,
-                    color: Color(0xFF718096),
-                  ),
-                  textAlign: TextAlign.center,
-                ),
+const SizedBox(height: 24),
+
+// Footer text
+const Text(
+  'Secure access to your healthcare management system',
+  style: TextStyle(
+    fontSize: 12,
+    color: Color(0xFF718096),
+  ),
+  textAlign: TextAlign.center,
+),
               ],
             ),
           ),
